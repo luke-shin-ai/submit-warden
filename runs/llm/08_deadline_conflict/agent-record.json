@@ -7,14 +7,14 @@
       "tool": "task",
       "args": {
         "subagent_type": "reader",
-        "description": "/workspace/hackathons/langchain-korea-2026/submit-warden/fixtures/08_deadline_conflict/notice_01.html 원문을 읽고 마감일, 제목, 자격, 제출서류, 첨부를 JSON 하나로만 보고해 주세요."
+        "description": "fixtures/08_deadline_conflict/notice_01.html 원문을 읽고 마감일, 제목, 자격, 제출서류, 첨부를 JSON 하나로만 보고해 주세요."
       }
     },
     {
       "tool": "load_and_diff",
       "args": {
         "reader_deadline": "2026-12-19",
-        "path": "/workspace/hackathons/langchain-korea-2026/submit-warden/fixtures/08_deadline_conflict/notice_01.html"
+        "path": "fixtures/08_deadline_conflict/notice_01.html"
       }
     },
     {
