@@ -11,9 +11,11 @@ import hashlib
 import json
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any
 
 KST = timezone(timedelta(hours=9))
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 # Decision states. SILENT / PROPOSED / APPROVED / WITHDRAWN / HELD are the
 # five states of the approval invalidation machine. EXECUTED and REJECTED
@@ -31,6 +33,20 @@ OPEN_ACTION_STATES = (PROPOSED, APPROVED)
 
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def portable_path(path: str | Path) -> str:
+    """Path as it should appear in a record, independent of the checkout.
+
+    Two clones of this repository sit at different absolute paths, so an
+    absolute path inside a trace or a rendered artifact makes the same run
+    look different on two machines. Keep the part a reader can follow.
+    """
+    candidate = Path(path)
+    try:
+        return candidate.resolve().relative_to(REPO_ROOT).as_posix()
+    except (ValueError, OSError):
+        return candidate.name
 
 
 def parse_iso(value: str) -> datetime:
@@ -272,7 +288,10 @@ def evidence_sha256(snapshot_sha256: str, findings: list[Finding], snapshot_path
     """
     payload = {
         "snapshot_sha256": snapshot_sha256,
-        "snapshot_path": snapshot_path,
+        # The directory a snapshot happens to sit in is not part of what the
+        # user approves. Only the file name goes in, so a clone at any path
+        # produces the same hash.
+        "snapshot_name": Path(snapshot_path).name if snapshot_path else "",
         "findings": [finding.to_dict() for finding in sorted(findings, key=lambda f: (f.field, f.kind, str(f.after)))],
     }
     return sha256_text(json.dumps(payload, ensure_ascii=False, sort_keys=True))

@@ -23,6 +23,7 @@ from .models import (
     PriorState,
     evidence_sha256,
     parse_iso,
+    portable_path,
     to_iso,
 )
 from .policy import Prefs
@@ -180,7 +181,7 @@ class Session:
             notice=self.notice,
             decision=self.decision,
             now=to_iso(self.now),
-            source_path=self.source_path,
+            source_path=portable_path(self.source_path) if self.source_path else "",
             prefs=self.prefs,
         )
         target = self.out_dir / "artifacts" / self.notice.contest_id
