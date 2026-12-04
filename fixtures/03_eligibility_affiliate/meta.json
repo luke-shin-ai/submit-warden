@@ -1,0 +1,14 @@
+{
+  "fixture": "03_eligibility_affiliate",
+  "title": "자격 조항에 계열사 제한이 생김",
+  "expect_state": "HELD",
+  "contest_id": "langchain-2026",
+  "steps": [
+    {
+      "notice": "notice_01.html",
+      "now": "2026-12-14T09:00:00+09:00"
+    }
+  ],
+  "approvals": [],
+  "notes": "참가를 막는 문장이 새로 들어왔습니다. 에이전트는 제출 준비를 멈추고 원문 두 곳을 나란히 보여 줍니다."
+}

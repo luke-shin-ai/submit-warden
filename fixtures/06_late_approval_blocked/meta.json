@@ -1,0 +1,25 @@
+{
+  "fixture": "06_late_approval_blocked",
+  "title": "증거가 바뀐 뒤 도착한 승인, 실행 직전 차단",
+  "expect_state": "WITHDRAWN",
+  "contest_id": "langchain-2026",
+  "steps": [
+    {
+      "notice": "notice_01.html",
+      "now": "2026-12-18T20:00:00+09:00"
+    },
+    {
+      "notice": "notice_02.html",
+      "now": "2026-12-19T09:00:00+09:00"
+    }
+  ],
+  "approvals": [
+    {
+      "after_step": 2,
+      "target_step": 1,
+      "decision": "approve",
+      "note": "어제 올라온 요청을 이제 승인합니다."
+    }
+  ],
+  "notes": "승인은 그 시점의 증거 해시에 묶입니다. 두 번째 공지로 증거가 바뀌었으므로 늦은 승인은 실행되지 않고 WITHDRAWN 으로 남습니다."
+}

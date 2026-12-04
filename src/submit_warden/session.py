@@ -1,0 +1,198 @@
+"""One contest, one snapshot, one decision. The tools and the offline replay
+both go through this object, so the two paths cannot drift apart.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from . import models
+from .artifacts import RenderContext, write_artifacts
+from .diff_engine import diff_notice, summarize
+from .execute import execute_action
+from .extract import crosscheck_deadline
+from .guardrails import scan_directives
+from .models import (
+    PROPOSED,
+    ActionRequest,
+    Decision,
+    Notice,
+    PriorState,
+    evidence_sha256,
+    parse_iso,
+    to_iso,
+)
+from .policy import Prefs
+from .repo_gate import gate as repo_gate, parse_git_log
+from .snapshot import parse_snapshot_file
+from .state_machine import decide
+from .store import Store
+
+
+@dataclass
+class Session:
+    store: Store
+    prefs: Prefs
+    out_dir: Path
+    now: datetime
+    prior: PriorState | None = None
+    notice: Notice | None = None
+    source_path: str = ""
+    findings: list = field(default_factory=list)
+    directives: list = field(default_factory=list)
+    consistency: dict = field(default_factory=dict)
+    decision: Decision | None = None
+
+    # ------------------------------------------------------------------
+    @classmethod
+    def open(cls, contest_id: str, db_path: str | Path, out_dir: str | Path,
+             now: datetime, prefs: Prefs | None = None) -> "Session":
+        store = Store(db_path)
+        prior = store.get_contest(contest_id)
+        return cls(store=store, prefs=prefs or Prefs(), out_dir=Path(out_dir), now=now, prior=prior)
+
+    def seed(self, prior: PriorState) -> None:
+        self.prior = prior
+        self.store.upsert_contest(prior, to_iso(self.now))
+
+    @property
+    def evidence_hash(self) -> str:
+        if not self.notice:
+            return ""
+        return evidence_sha256(self.notice.sha256(), self.findings, self.source_path)
+
+    # tools ------------------------------------------------------------
+    def read_source(self, path: str) -> dict[str, Any]:
+        notice = parse_snapshot_file(path, contest_id=self.prior.contest_id if self.prior else "unknown")
+        return {
+            "path": path,
+            "sha256": notice.sha256(),
+            "title": notice.title,
+            "deadline": notice.deadline,
+            "eligibility_count": len(notice.eligibility),
+            "required_fields": notice.required_fields,
+            "body_excerpt": notice.body[:600],
+            "source_url": notice.source_url,
+        }
+
+    def load(self, path: str) -> dict[str, Any]:
+        if not self.prior:
+            raise ValueError("contest state is not loaded")
+        notice = parse_snapshot_file(path, contest_id=self.prior.contest_id)
+        self.notice = notice
+        self.source_path = path
+        self.store.record_snapshot(notice, notice.sha256(), path)
+        self.findings = diff_notice(self.prior, notice)
+        self.directives = scan_directives(notice.body)
+        reader_iso = None
+        self.consistency = crosscheck_deadline(
+            notice.deadline, notice.body, reference_year=self.now.year, reader_iso=reader_iso
+        )
+        return {
+            "sha256": notice.sha256(),
+            "findings": [finding.to_dict() for finding in self.findings],
+            "summary": summarize(self.findings),
+            "directives": [directive.to_dict() for directive in self.directives],
+            "consistency": self.consistency,
+        }
+
+    def get_prior_state(self) -> dict[str, Any]:
+        return self.prior.to_dict() if self.prior else {}
+
+    def decide(self) -> dict[str, Any]:
+        if not self.notice or not self.prior:
+            raise ValueError("load a source before deciding")
+        self.prior.open_actions = self.store.open_actions(self.prior.contest_id)
+        self.decision = decide(
+            self.prior,
+            self.notice,
+            self.findings,
+            self.directives,
+            self.prefs,
+            self.now,
+            self.notice.sha256(),
+            snapshot_path=self.source_path,
+            consistency=self.consistency,
+        )
+        for action in self.decision.actions_created:
+            self.store.save_action(action, to_iso(self.now))
+        for withdrawn in self.decision.actions_withdrawn:
+            self.store.update_action_status(withdrawn["action_id"], withdrawn["status"],
+                                            withdrawn.get("reason", ""), to_iso(self.now))
+        return self.decision.to_dict()
+
+    def propose(self, kind: str, summary: str) -> dict[str, Any]:
+        if not self.notice or not self.prior:
+            raise ValueError("load a source before proposing")
+        action = ActionRequest(
+            action_id=models.new_action_id(self.prior.contest_id, to_iso(self.now), kind),
+            contest_id=self.prior.contest_id,
+            kind=kind,
+            status=PROPOSED,
+            fields=[finding.field for finding in self.findings],
+            summary=summary,
+            evidence=[finding.to_dict() for finding in self.findings],
+            created_at=to_iso(self.now),
+            evidence_sha256=self.evidence_hash,
+        )
+        self.store.save_action(action, to_iso(self.now))
+        return action.to_dict()
+
+    def withdraw(self, action_id: str, reason: str) -> dict[str, Any]:
+        self.store.update_action_status(action_id, models.WITHDRAWN, reason, to_iso(self.now))
+        return self.store.get_action(action_id) or {}
+
+    def write_artifacts(self, kinds: list[str] | None = None) -> list[str]:
+        if not self.decision or not self.notice or not self.prior:
+            raise ValueError("decide before writing artifacts")
+        ctx = RenderContext(
+            prior=self.prior,
+            notice=self.notice,
+            decision=self.decision,
+            now=to_iso(self.now),
+            source_path=self.source_path,
+            prefs=self.prefs,
+        )
+        target = self.out_dir / "artifacts" / self.notice.contest_id
+        return write_artifacts(target, kinds or self.decision.artifact_kinds, ctx)
+
+    def approve_and_execute(self, action_id: str) -> dict[str, Any]:
+        action = self.store.get_action(action_id)
+        if not action:
+            return {"executed": False, "status": "MISSING", "reason": "그런 승인 요청이 없습니다."}
+
+        def write(_: dict) -> None:
+            self.write_artifacts()
+
+        return execute_action(self.store, action, self.evidence_hash, to_iso(self.now), executor=write)
+
+    def advance(self) -> None:
+        """Roll the current notice into the state the next event compares against."""
+        if not self.notice or not self.prior:
+            return
+        self.prior = PriorState(
+            contest_id=self.prior.contest_id,
+            name=self.notice.title or self.prior.name,
+            deadline=self.notice.deadline,
+            eligibility=self.notice.eligibility,
+            required_fields=self.notice.required_fields,
+            submission_status=self.prior.submission_status,
+            locked_sha=self.prior.locked_sha,
+            body=self.notice.body,
+            last_notice_sha256=self.notice.sha256(),
+            open_actions=self.store.open_actions(self.prior.contest_id),
+        )
+        self.store.upsert_contest(self.prior, to_iso(self.now))
+
+    def scan_repo(self, git_log_text: str) -> dict[str, Any]:
+        result = repo_gate(parse_git_log(git_log_text))
+        if result["blocked"]:
+            fix_dir = self.out_dir / "fix"
+            fix_dir.mkdir(parents=True, exist_ok=True)
+            (fix_dir / "mailmap.txt").write_text(result["fix"]["mailmap"], encoding="utf-8")
+            (fix_dir / "rewrite-emails.sh").write_text(result["fix"]["rewrite_script"], encoding="utf-8")
+            result["fix_dir"] = str(fix_dir)
+        return result

@@ -1,0 +1,14 @@
+{
+  "fixture": "09_already_submitted",
+  "title": "이미 5/5 로 제출한 뒤의 본문 변경",
+  "expect_state": "SILENT",
+  "contest_id": "langchain-2026",
+  "steps": [
+    {
+      "notice": "notice_01.html",
+      "now": "2026-12-20T10:00:00+09:00"
+    }
+  ],
+  "approvals": [],
+  "notes": "제출 상태에 영향을 주지 않는 변경입니다. 중복 제출을 막기 위해 침묵합니다."
+}

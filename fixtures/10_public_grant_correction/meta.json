@@ -1,0 +1,21 @@
+{
+  "fixture": "10_public_grant_correction",
+  "title": "실제 공공 공고와 정정 공고 (기업마당)",
+  "expect_state": "EXECUTED",
+  "contest_id": "langchain-2026",
+  "steps": [
+    {
+      "notice": "notice_01.html",
+      "now": "2026-11-12T10:00:00+09:00"
+    }
+  ],
+  "approvals": [
+    {
+      "after_step": 1,
+      "target_step": 1,
+      "decision": "approve",
+      "note": "추가된 서식 6을 반영합니다."
+    }
+  ],
+  "notes": "실데이터 픽스처. 정정 공고 원문은 기업마당 PBLN_000000000127642 (2026-11-12 게시). 원공고 서술은 기업마당 공고를 옮긴 공개 사본 bluepinip.com/grants/6952544d-6365-40da-a6e3-6d47f6d8005c 를 참고했습니다. 원공고의 기업마당 문서 번호는 확인하지 못했고, 마감 시각은 공고문에 시각 표기가 없어 23:59로 두었습니다. 스냅샷은 원문에서 옮겨 적은 요약이며 원문 HTML 사본이 아닙니다."
+}

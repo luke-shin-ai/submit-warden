@@ -1,0 +1,10 @@
+{
+  "notify_window_hours": 48,
+  "immediate_on_eligibility": true,
+  "suppress_after_submission": true,
+  "redact_terms": [
+    "work-corp",
+    "Luke Shin",
+    "Luke Shin"
+  ]
+}
