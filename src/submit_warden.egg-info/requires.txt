@@ -1,6 +1,0 @@
-deepagents==0.7.44
-langchain>=1.0
-langgraph>=1.0
-
-[dev]
-pytest>=8
