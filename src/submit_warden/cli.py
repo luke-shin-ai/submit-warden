@@ -115,6 +115,13 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     except Exception:
         print("langgraph   ", "없음")
     print("SUBMIT_WARDEN_MODEL", "설정됨" if __import__("os").environ.get("SUBMIT_WARDEN_MODEL") else "없음 (오프라인 재현은 모델 없이 동작)")
+    try:
+        import langchain_openai
+
+        print("langchain_openai  ", getattr(langchain_openai, "__version__", "installed"), "(nim: 무료 OpenAI 호환 엔드포인트에 쓸 때 필요)")
+    except ImportError:
+        print("langchain_openai  ", "없음 (nim: 을 쓰려면 pip install -e '.[live]')")
+    print("NIM_BASE_URL      ", "설정됨" if __import__("os").environ.get("NIM_BASE_URL") else "기본값 (Cloudflare 무료 프록시)")
     print("LANGSMITH_API_KEY  ", "설정됨" if __import__("os").environ.get("LANGSMITH_API_KEY") else "없음 (선택)")
     print("git         ", shutil.which("git") or "없음")
     print("\n비용: 위 도구는 모두 무료 오픈소스이고, 오프라인 재현은 API 키 없이 돌아갑니다.")
@@ -159,7 +166,74 @@ def cmd_agent(args: argparse.Namespace) -> int:
         "공지 스냅샷 %s 를 읽고 판단한 뒤, 필요한 승인 요청까지 준비해 주세요." % notice_path
     )
     output = run_agent(session, request, approval_callback, thread_id="sw-%s" % fixture.name)
+    if args.record:
+        from .agent import describe_model
+        from .live_run import _final_message, _messages_summary
+
+        messages = output["result"].get("messages", []) if isinstance(output["result"], dict) else []
+        calls, reader_reading = _messages_summary(messages)
+        record = {
+            "fixture": fixture.name,
+            "model": describe_model(),
+            "interrupts_answered": output["interrupts_answered"],
+            "tool_calls": calls,
+            "reader_subagent": reader_reading,
+            "final_message": _final_message(messages),
+            "consistency": session.consistency,
+            "state": session.decision.state if session.decision else None,
+            "reasons": session.decision.reasons if session.decision else [],
+            "evidence_sha256": session.evidence_hash,
+            "actions": [
+                {"action_id": action.action_id, "kind": action.kind, "status": action.status}
+                for action in (session.decision.actions_created if session.decision else [])
+            ],
+            "artifacts": sorted(str(path.relative_to(out)) for path in (out / "artifacts").rglob("*") if path.is_file())
+            if (out / "artifacts").exists() else [],
+            "note": "모델이 실제로 돈 깊은 에이전트 경로 기록입니다. 외부 행동은 하지 않았습니다.",
+        }
+        record_path = out / "agent-record.json"
+        record_path.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps({"interrupts_answered": output["interrupts_answered"], "state": record["state"],
+                          "record": str(record_path)}, ensure_ascii=False))
+        return 0
     print(json.dumps({"interrupts_answered": output["interrupts_answered"]}, ensure_ascii=False))
+    return 0
+
+
+def cmd_live(args: argparse.Namespace) -> int:
+    from .agent import default_model
+    from .live_run import LiveRunError, run_live
+
+    if not args.fixture and not args.url:
+        print("--fixture 또는 --url 가 필요합니다.", file=sys.stderr)
+        return 2
+    model = None
+    if not args.no_model:
+        try:
+            model = default_model()
+        except Exception as error:
+            print("모델 없이 원문 읽기와 비교만 합니다: %s" % error, file=sys.stderr)
+    fixture = args.fixture
+    if fixture:
+        candidate = Path(fixture)
+        if not candidate.is_absolute():
+            local = (Path.cwd() / candidate).resolve()
+            candidate = local if (local / "meta.json").exists() else FIXTURES / fixture
+        fixture = str(candidate)
+    try:
+        summary = run_live(
+            args.out,
+            fixture=fixture,
+            url=args.url,
+            model=model,
+            now=args.now,
+            use_agent=not args.no_agent,
+            approve=not args.reject,
+        )
+    except LiveRunError as error:
+        print("라이브 실행을 마치지 못했습니다: %s" % error, file=sys.stderr)
+        return 3
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
 
 
@@ -183,6 +257,17 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("list", help="픽스처 목록").set_defaults(func=cmd_list)
     sub.add_parser("doctor", help="설치 상태와 무료 여부 점검").set_defaults(func=cmd_doctor)
 
+    live = sub.add_parser("live", help="실제 공고 원문과 무료 모델 리더를 교차 검증합니다")
+    live.add_argument("--fixture", default=None, help="저장본과 비교할 픽스처")
+    live.add_argument("--url", default=None, help="픽스처 없이 읽을 원문 주소")
+    live.add_argument("--out", default=str(DEFAULT_OUT / "live"))
+    live.add_argument("--now", default=None)
+    live.add_argument("--model", default=None)
+    live.add_argument("--no-model", action="store_true", help="모델 없이 원문 읽기와 비교만 합니다")
+    live.add_argument("--no-agent", action="store_true", help="Deep Agent 없이 결정론 경로로 마감합니다")
+    live.add_argument("--reject", action="store_true", help="승인 대신 거절로 답합니다")
+    live.set_defaults(func=cmd_live)
+
     agent = sub.add_parser("agent", help="Deep Agent 경로로 실행합니다 (모델 필요)")
     agent.add_argument("--fixture", required=True)
     agent.add_argument("--out", default=str(DEFAULT_OUT))
@@ -191,6 +276,7 @@ def build_parser() -> argparse.ArgumentParser:
     agent.add_argument("--model", default=None)
     agent.add_argument("--request", default=None)
     agent.add_argument("--approve", default="approve", choices=["approve", "reject", "ask"])
+    agent.add_argument("--record", action="store_true", help="도구 호출과 리더 보고를 agent-record.json 으로 남깁니다")
     agent.set_defaults(func=cmd_agent)
     return parser
 

@@ -109,6 +109,7 @@ def run_fixture(
     prefs: Prefs | None = None,
     now_override: str | None = None,
     apply_approvals: bool = True,
+    reader=None,
 ) -> RunResult:
     fixture = Path(fixture_dir)
     out = Path(out_dir)
@@ -161,6 +162,10 @@ def run_fixture(
         findings = diff_notice(prior, notice)
         directives = scan_directives(notice.body)
         reader_iso = step_meta.get("reader_deadline")
+        if reader is not None:
+            reading = reader(notice, step_meta)
+            trace.write(now_iso, "reader_extraction", reading)
+            reader_iso = reading.get("deadline") or reader_iso
         consistency = crosscheck_deadline(
             notice.deadline,
             notice.body,

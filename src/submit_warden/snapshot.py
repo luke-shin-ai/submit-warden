@@ -63,6 +63,38 @@ class _TreeBuilder(HTMLParser):
             self._stack[-1].children.append(data)
 
 
+# Public helpers. The notice parser and the live page adapters both walk real
+# HTML, so the tree walker lives here once instead of in two places.
+HtmlNode = _Node
+
+
+def parse_html_tree(text: str) -> _Node:
+    builder = _TreeBuilder()
+    builder.feed(text)
+    return builder.root
+
+
+def iter_nodes(root: _Node):
+    yield from _iter_nodes(root)
+
+
+def node_text(node: _Node, keep_breaks: bool = False) -> str:
+    return _text(node, keep_breaks=keep_breaks)
+
+
+def find_nodes(root: _Node, tag: str | None = None, class_name: str | None = None,
+               element_id: str | None = None):
+    """Every descendant that matches, in document order."""
+    for node in _iter_nodes(root):
+        if tag and node.tag != tag:
+            continue
+        if class_name and class_name not in (node.attrs.get("class") or "").split():
+            continue
+        if element_id and node.attrs.get("id") != element_id:
+            continue
+        yield node
+
+
 def _iter_nodes(node: _Node):
     yield node
     for child in node.children:

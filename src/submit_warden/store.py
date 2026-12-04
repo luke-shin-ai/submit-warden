@@ -62,7 +62,10 @@ class Store:
     def __init__(self, path: str | Path):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(str(self.path))
+        # LangGraph runs a tool in a worker thread, so the connection is
+        # opened for cross thread use. Calls stay serial: one tool at a time,
+        # one commit per statement.
+        self.conn = sqlite3.connect(str(self.path), check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(SCHEMA)
         columns = {row[1] for row in self.conn.execute("PRAGMA table_info(actions)").fetchall()}

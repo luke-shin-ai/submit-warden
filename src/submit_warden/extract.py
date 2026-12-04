@@ -34,12 +34,25 @@ def deadline_sentences(body: str) -> list[str]:
 
 
 def extract_from_text(body: str, reference_year: int) -> list[str]:
+    """Dates in sentences that talk about the deadline.
+
+    A date that opens a range is not the deadline. Real 기업마당 pages carry
+    "2026.1.1.~ 공고마감일까지" inside 사업개요, which names the start of the
+    support period; reading it as the deadline made a live page look like it
+    disagreed with itself. A date followed by ~, ∼ or 부터 starts a range, so
+    it is skipped and only a closing date counts.
+    """
     dates: list[str] = []
     for line in deadline_sentences(body):
-        for match in FULL_DATE.finditer(line):
-            dates.append(_normalize(int(match.group(1)), int(match.group(2)), int(match.group(3))))
-        for match in MONTH_DAY.finditer(line):
-            dates.append(_normalize(reference_year, int(match.group(1)), int(match.group(2))))
+        for pattern in (FULL_DATE, MONTH_DAY):
+            for match in pattern.finditer(line):
+                rest = line[match.end():].lstrip().lstrip(".·,、")
+                if rest.startswith(("~", "∼", "부터")):
+                    continue
+                if pattern is FULL_DATE:
+                    dates.append(_normalize(int(match.group(1)), int(match.group(2)), int(match.group(3))))
+                else:
+                    dates.append(_normalize(reference_year, int(match.group(1)), int(match.group(2))))
     deduped: list[str] = []
     for date in dates:
         if date not in deduped:
