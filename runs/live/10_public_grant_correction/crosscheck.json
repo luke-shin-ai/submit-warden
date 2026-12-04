@@ -1,0 +1,20 @@
+{
+  "deadline": {
+    "reader": "2026-11-20",
+    "parser": "2026-11-20",
+    "snapshot": "2026-11-20",
+    "agreement": "agree"
+  },
+  "title": {
+    "reader": "[전북] 2026년 지역기업 성장사다리 지원사업(수출새싹기업 지원사업) 수출물류비 지원 모집 수정 공고",
+    "parser": "[전북] 2026년 지역기업 성장사다리 지원사업(수출새싹기업 지원사업) 수출물류비 지원 모집 수정 공고",
+    "similarity": 1.0
+  },
+  "eligibility": {
+    "reader_count": 1,
+    "reader_matches_parser": 1.0,
+    "reader_matches_snapshot": 1.0
+  },
+  "conflict": false,
+  "summary": "리더, 페이지 파서, 저장본이 같은 마감을 가리킵니다."
+}
