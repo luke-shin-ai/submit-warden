@@ -1,7 +1,14 @@
 __pycache__/
 *.pyc
 .venv/
-runs/
 .pytest_cache/
 *.sqlite
 .env
+
+# The demo writes runs/<fixture>/. The decision traces stay in the repo as
+# evidence; the sqlite state and the generated fix drafts do not.
+runs/*/*
+!runs/*/trace.jsonl
+
+# Build artifacts
+*.egg-info/

@@ -97,7 +97,7 @@
 
 - 최종 상태: `PROPOSED`
 - 제출 차단: 예
-- trace sha256 앞 16자리: `64e5ba48cdd6dfc3`
+- trace sha256 앞 16자리: `7715ef843e5730ba`
 
 ### 1단계 notice_01.html (2026-12-19T10:00:00+09:00)
 
