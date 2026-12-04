@@ -69,7 +69,7 @@ Deep Agent의 `reader` 서브에이전트가 `reader-input.txt`(페이지에서 
 }
 ```
 
-도구 호출 순서는 `task(reader)` → `load_and_diff(reader_deadline=2026-11-20)` → `decide_state` → `propose_action`이고, 승인 앞에서 한 번 멈췄습니다. 기록은 `summary.json`의 `agent` 항목에 있습니다.
+도구 호출 순서는 `task(reader)`, `load_and_diff(reader_deadline=2026-11-20)`, `decide_state`, `propose_action`이고, 승인 앞에서 한 번 멈췄습니다. 기록은 `summary.json`의 `agent` 항목에 있습니다.
 
 리더 도구는 원문 텍스트만 돌려주고, 파서가 뽑은 마감 필드는 주지 않습니다. 그래야 리더가 파서 값을 그대로 따라 읽는 일이 없습니다. 리더 서브에이전트는 내장 파일 도구도 읽기 거부로 막아 두었습니다.
 
