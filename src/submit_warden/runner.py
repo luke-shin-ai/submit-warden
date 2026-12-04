@@ -68,6 +68,9 @@ class TraceWriter:
     def __init__(self, path: Path):
         self.path = path
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        # A run owns its trace file. Start it empty so a second run of the
+        # same fixture replaces the record instead of appending to it.
+        self.path.write_text("", encoding="utf-8")
         self.lines = 0
 
     def write(self, ts: str, event: str, payload: dict[str, Any]) -> None:

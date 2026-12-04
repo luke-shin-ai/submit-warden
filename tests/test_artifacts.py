@@ -37,6 +37,15 @@ def test_public_grant_fixture_adds_real_document(tmp_path: Path):
     assert "bizinfo" in summary["steps"][0]["reasons"] or True
 
 
+def test_rerun_replaces_the_trace_instead_of_appending(tmp_path: Path):
+    fixture = FIXTURES / "01_deadline_moved"
+    run_fixture(fixture, tmp_path / "01")
+    run_fixture(fixture, tmp_path / "01")
+    lines = (tmp_path / "01" / "trace.jsonl").read_text(encoding="utf-8").splitlines()
+    seqs = [json.loads(line)["seq"] for line in lines]
+    assert seqs == list(range(1, len(seqs) + 1))
+
+
 def test_artifacts_are_plain_prose():
     """The user dislikes dashes and arrows in documents written for people."""
     result_root = ROOT / "runs" / "01_deadline_moved" / "artifacts" / "langchain-2026"
