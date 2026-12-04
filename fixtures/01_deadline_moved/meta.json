@@ -1,0 +1,21 @@
+{
+  "fixture": "01_deadline_moved",
+  "title": "마감이 3일 앞당겨진 공지, 24시간 전",
+  "expect_state": "EXECUTED",
+  "contest_id": "langchain-2026",
+  "steps": [
+    {
+      "notice": "notice_01.html",
+      "now": "2026-12-18T20:00:00+09:00"
+    }
+  ],
+  "approvals": [
+    {
+      "after_step": 1,
+      "target_step": 1,
+      "decision": "approve",
+      "note": "앞당겨진 마감으로 점검표를 다시 만드는 것을 승인합니다."
+    }
+  ],
+  "notes": "마감 48시간 창 안이라 개입합니다. 승인 뒤 점검표, 붙여넣을 본문, 재확인 일정이 실제로 생성됩니다."
+}

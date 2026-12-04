@@ -1,0 +1,15 @@
+{
+  "fixture": "08_deadline_conflict",
+  "title": "마크업 날짜와 본문 날짜가 다름",
+  "expect_state": "HELD",
+  "contest_id": "langchain-2026",
+  "steps": [
+    {
+      "notice": "notice_01.html",
+      "now": "2026-12-12T12:00:00+09:00",
+      "reader_deadline": "2026-12-19T20:00:00+09:00"
+    }
+  ],
+  "approvals": [],
+  "notes": "필드에는 12월 21일, 본문과 리더 추출에는 12월 19일이 있습니다. 두 갈래로 읽히면 판단을 멈춥니다."
+}

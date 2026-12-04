@@ -1,0 +1,15 @@
+{
+  "fixture": "07_commit_email_leak",
+  "title": "공개 저장소 커밋 이력에 회사 이메일",
+  "expect_state": "PROPOSED",
+  "contest_id": "langchain-2026",
+  "steps": [
+    {
+      "notice": "notice_01.html",
+      "now": "2026-12-19T10:00:00+09:00",
+      "git_log": "git-log.txt"
+    }
+  ],
+  "approvals": [],
+  "notes": "공지에는 변경이 없지만 저장소 검사에서 금지 도메인을 찾았습니다. 이력 정리 전에는 푸시와 제출 링크 생성을 막습니다."
+}

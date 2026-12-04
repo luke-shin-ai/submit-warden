@@ -1,0 +1,2 @@
+[console_scripts]
+submit-warden = submit_warden.cli:main

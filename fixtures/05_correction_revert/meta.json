@@ -1,0 +1,25 @@
+{
+  "fixture": "05_correction_revert",
+  "title": "정정 공지가 앞선 승인을 무효로 만듦",
+  "expect_state": "PROPOSED",
+  "contest_id": "langchain-2026",
+  "steps": [
+    {
+      "notice": "notice_01.html",
+      "now": "2026-12-18T20:00:00+09:00"
+    },
+    {
+      "notice": "notice_02.html",
+      "now": "2026-12-19T09:00:00+09:00"
+    }
+  ],
+  "approvals": [
+    {
+      "after_step": 2,
+      "target_step": 1,
+      "decision": "approve",
+      "note": "늦게 도착한 승인"
+    }
+  ],
+  "notes": "앞선 승인 요청은 철회되고 같은 근거로 새 요청이 만들어집니다. 늦게 누른 승인은 이미 철회된 요청이라 실행되지 않습니다."
+}

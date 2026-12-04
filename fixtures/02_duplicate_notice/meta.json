@@ -1,0 +1,14 @@
+{
+  "fixture": "02_duplicate_notice",
+  "title": "같은 공지가 다시 도착",
+  "expect_state": "SILENT",
+  "contest_id": "langchain-2026",
+  "steps": [
+    {
+      "notice": "notice_01.html",
+      "now": "2026-12-15T09:00:00+09:00"
+    }
+  ],
+  "approvals": [],
+  "notes": "스냅샷 해시가 직전과 같습니다. 모델을 부르지 않고 침묵하며 이유만 남깁니다."
+}
