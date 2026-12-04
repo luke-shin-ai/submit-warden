@@ -17,6 +17,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+# Only the live reader needs an extra client. The offline replay stays lean.
+live = ["langchain-openai>=0.3"]
 
 [project.scripts]
 submit-warden = "submit_warden.cli:main"

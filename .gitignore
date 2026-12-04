@@ -10,5 +10,17 @@ __pycache__/
 runs/*/*
 !runs/*/trace.jsonl
 
+# A live run and an LLM run are evidence too: the raw page, what the reader
+# reported, and the record of the decision. Keep those, drop the sqlite.
+runs/live/*
+!runs/live/*/
+!runs/live/**
+runs/llm/*
+!runs/llm/*/
+!runs/llm/**
+# The state file is never evidence somebody else can read.
+runs/live/**/*.sqlite
+runs/llm/**/*.sqlite
+
 # Build artifacts
 *.egg-info/

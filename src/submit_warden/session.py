@@ -46,6 +46,10 @@ class Session:
     directives: list = field(default_factory=list)
     consistency: dict = field(default_factory=dict)
     decision: Decision | None = None
+    # Set when a reader model (or a recorded reading) has already looked at
+    # the same page. The deterministic cross check then compares three
+    # readings instead of two.
+    reader_iso: str | None = None
 
     # ------------------------------------------------------------------
     @classmethod
@@ -79,16 +83,91 @@ class Session:
             "source_url": notice.source_url,
         }
 
-    def load(self, path: str) -> dict[str, Any]:
+    def _resolve_source(self, path: str) -> Path:
+        """Find a snapshot path the way either agent would name it.
+
+        The model sees virtual paths that start at the run directory, and the
+        CLI receives repository relative ones. Try each without guessing a
+        file that does not exist.
+        """
+        candidate = Path(path)
+        # A model that has used the built in read_file sometimes appends its
+        # pagination argument to the path. That suffix is only stripped when
+        # the path itself does not exist, because a real file name may contain
+        # a question mark.
+        stripped_of_query = Path(str(candidate).split("?", 1)[0])
+        stripped = Path(str(candidate).lstrip("/"))
+        tries = [candidate, models.REPO_ROOT / candidate, models.REPO_ROOT / stripped,
+                 self.out_dir / str(candidate).lstrip("/"),
+                 self.out_dir / candidate.name,
+                 stripped_of_query, models.REPO_ROOT / stripped_of_query,
+                 self.out_dir / str(stripped_of_query).lstrip("/")]
+        for option in tries:
+            try:
+                if option.is_file():
+                    return option
+            except OSError:
+                continue
+        raise FileNotFoundError("원문 파일을 찾지 못했습니다: %s" % path)
+
+    def read_raw_text(self, path: str) -> dict[str, Any]:
+        """The page as text, for the reader model.
+
+        No parsed fields beyond the ones a person sees. The deadline is left
+        out on purpose when the source is a JSON snapshot, so a reader cannot
+        echo the parser's answer; for an HTML page the deadline is simply part
+        of the visible text.
+        """
+        from .snapshot import parse_snapshot_text
+        from .live import visible_text
+
+        resolved = self._resolve_source(path)
+        text = resolved.read_text(encoding="utf-8")
+        stripped = text.lstrip()
+        if stripped.startswith("{"):
+            notice = parse_snapshot_text(text, contest_id=self.prior.contest_id if self.prior else "unknown")
+            lines = ["제목: %s" % notice.title]
+            if notice.eligibility:
+                lines.append("자격:")
+                lines.extend("  " + item for item in notice.eligibility)
+            if notice.required_fields:
+                lines.append("제출 항목:")
+                lines.extend("  " + item for item in notice.required_fields)
+            lines.append("본문:")
+            lines.append(notice.body)
+            page_text = "\n".join(lines)
+        elif "<" in text:
+            page_text = visible_text(text)
+        else:
+            page_text = text
+        return {"path": path, "chars": len(page_text), "text": page_text[:20000]}
+
+    def load(self, path: str, reader_iso: str | None = None) -> dict[str, Any]:
         if not self.prior:
             raise ValueError("contest state is not loaded")
-        notice = parse_snapshot_file(path, contest_id=self.prior.contest_id)
+        path = str(path)
+        resolved = self._resolve_source(path)
+        try:
+            notice = parse_snapshot_file(resolved, contest_id=self.prior.contest_id)
+        except ValueError:
+            # A real page has no snapshot markers. If it is one the bizinfo
+            # adapter understands, read it here instead of failing the tool:
+            # a model that hands in the page it was pointed at should still
+            # get a judgement, not a parser error.
+            from .bizinfo import parse_bizinfo
+
+            html = resolved.read_text(encoding="utf-8", errors="replace")
+            notice = parse_bizinfo(html, url=path).to_notice(
+                self.prior.contest_id, retrieved_at=to_iso(self.now), source_id="live"
+            )
         self.notice = notice
         self.source_path = path
         self.store.record_snapshot(notice, notice.sha256(), path)
         self.findings = diff_notice(self.prior, notice)
         self.directives = scan_directives(notice.body)
-        reader_iso = None
+        if reader_iso:
+            self.reader_iso = reader_iso
+        reader_iso = self.reader_iso
         self.consistency = crosscheck_deadline(
             notice.deadline, notice.body, reference_year=self.now.year, reader_iso=reader_iso
         )
@@ -167,9 +246,17 @@ class Session:
             evidence_sha256=approved_evidence,
         )
         self.store.save_action(action, to_iso(self.now))
+
+        def write(_: dict) -> list[str]:
+            # The action ran, so the record and the artifact say EXECUTED, the
+            # same way the offline replay does after an approval.
+            if self.decision:
+                self.decision.state = models.EXECUTED
+            return self.write_artifacts()
+
         execution = execute_action(
             self.store, action, self.evidence_hash, to_iso(self.now),
-            executor=lambda _: self.write_artifacts(),
+            executor=write,
         )
         return {"action": (self.store.get_action(action.action_id) or action.to_dict()), "execution": execution}
 
