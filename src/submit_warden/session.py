@@ -145,6 +145,33 @@ class Session:
         self.store.update_action_status(action_id, models.WITHDRAWN, reason, to_iso(self.now))
         return self.store.get_action(action_id) or {}
 
+    def propose_and_execute(self, kind: str, summary: str, approved_evidence: str) -> dict[str, Any]:
+        """The one gated step in the agent path.
+
+        The human approves a tool call whose arguments carry the evidence
+        hash they were looking at. The tool body re-computes the current
+        hash; if the world moved in between, nothing is written.
+        """
+        if not self.notice or not self.prior:
+            raise ValueError("load a source before proposing")
+        action = ActionRequest(
+            action_id=models.new_action_id(self.prior.contest_id, to_iso(self.now), kind),
+            contest_id=self.prior.contest_id,
+            kind=kind,
+            status=PROPOSED,
+            fields=[finding.field for finding in self.findings],
+            summary=summary,
+            evidence=[finding.to_dict() for finding in self.findings],
+            created_at=to_iso(self.now),
+            evidence_sha256=approved_evidence,
+        )
+        self.store.save_action(action, to_iso(self.now))
+        execution = execute_action(
+            self.store, action, self.evidence_hash, to_iso(self.now),
+            executor=lambda _: self.write_artifacts(),
+        )
+        return {"action": (self.store.get_action(action.action_id) or action.to_dict()), "execution": execution}
+
     def write_artifacts(self, kinds: list[str] | None = None) -> list[str]:
         if not self.decision or not self.notice or not self.prior:
             raise ValueError("decide before writing artifacts")
