@@ -147,6 +147,8 @@ Deep Agent의 상태는 대화와 파일로 흐르고, 판단의 상태는 sqlit
 6. propose     승인 요청 생성. evidence_sha256에 현재 근거를 묶음
 7. human       interrupt_on이 멈춤. 사용자가 승인, 수정, 거절
 8. execute     현재 해시를 다시 계산. 다르면 WITHDRAWN, 같으면 산출물 생성
+
+에이전트 경로에서는 6단계와 8단계가 `propose_action` 도구 하나 안에서 일어난다. 도구 인자에 승인 당시 해시가 들어가고, 도구 본문이 승인 직후 현재 해시를 다시 계산한다. 오프라인 재생 경로에서는 두 단계를 나눠 기록해 차이를 눈으로 볼 수 있게 했다.
 9. record      trace.jsonl과 events에 전 단계 기록
 ```
 
