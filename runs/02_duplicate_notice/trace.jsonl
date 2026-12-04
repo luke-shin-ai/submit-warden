@@ -1,0 +1,7 @@
+{"seq": 1, "ts": "2026-12-15T09:00:00+09:00", "event": "run_started", "payload": {"fixture": "02_duplicate_notice", "contest_id": "langchain-2026"}}
+{"seq": 2, "ts": "2026-12-15T09:00:00+09:00", "event": "ingest", "payload": {"path": "/workspace/hackathons/langchain-korea-2026/submit-warden/fixtures/02_duplicate_notice/notice_01.html", "source_id": "notice", "sha256": "7b3fb7cde587c7c528840c8da134556b33ec2e16444a9f7aee157cc6aa10caf8", "deadline": "2026-12-21T20:00:00+09:00"}}
+{"seq": 3, "ts": "2026-12-15T09:00:00+09:00", "event": "diff", "payload": {"findings": []}}
+{"seq": 4, "ts": "2026-12-15T09:00:00+09:00", "event": "guardrail_scan", "payload": {"directives": [], "consistency": {"structured": "2026-12-21", "from_text": "2026-12-21", "reader": null, "candidates": ["2026-12-21"], "conflict": false, "summary": "세 갈래 읽기가 같은 날짜를 가리킵니다"}}}
+{"seq": 5, "ts": "2026-12-15T09:00:00+09:00", "event": "decision", "payload": {"state": "SILENT", "reasons": ["같은 공지를 다시 받았습니다. 해시가 같아 개입하지 않습니다."], "evidence_sha256": "d3d93b7949f8747e31684ff421f16f2835eb250557567984574f2c0adbf4a17a"}}
+{"seq": 6, "ts": "2026-12-15T09:00:00+09:00", "event": "step_finished", "payload": {"state": "SILENT", "artifacts": []}}
+{"seq": 7, "ts": "2026-12-15T09:00:00+09:00", "event": "run_finished", "payload": {"state": "SILENT", "artifacts": []}}
