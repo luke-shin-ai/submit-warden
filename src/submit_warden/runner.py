@@ -30,6 +30,7 @@ from .models import (
     PriorState,
     evidence_sha256,
     parse_iso,
+    portable_path,
     to_iso,
 )
 from .policy import Prefs
@@ -84,6 +85,14 @@ def _load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _run_relative(path: str | Path, out: Path) -> str:
+    """Where a written file sits, relative to the run it belongs to."""
+    try:
+        return Path(path).resolve().relative_to(out.resolve()).as_posix()
+    except (ValueError, OSError):
+        return portable_path(path)
+
+
 def _base_now(meta: dict) -> datetime:
     raw = meta.get("now")
     if raw:
@@ -109,7 +118,15 @@ def run_fixture(
     contest_id = meta["contest_id"]
     prior = PriorState.from_dict(_load_json(fixture / "prior_state.json"))
 
-    store = Store(out / "state.sqlite")
+    # A replay starts from an empty memory. Keeping the state file from an
+    # earlier run lets its open approvals leak into this one, and the same
+    # fixture then decides differently the second time it runs.
+    db_path = out / "state.sqlite"
+    for stale in (db_path, db_path.with_name(db_path.name + "-wal"), db_path.with_name(db_path.name + "-shm")):
+        if stale.exists():
+            stale.unlink()
+
+    store = Store(db_path)
     now = parse_iso(now_override) if now_override else _base_now(meta)
     store.upsert_contest(prior, to_iso(now))
     trace = TraceWriter(out / "trace.jsonl")
@@ -136,7 +153,9 @@ def run_fixture(
         notice = parse_snapshot_file(notice_path, contest_id=contest_id, source_id=step_meta.get("source_id", "notice"))
         snapshot_sha = notice.sha256()
         store.record_snapshot(notice, snapshot_sha, str(notice_path))
-        trace.write(now_iso, "ingest", {"path": str(notice_path), "source_id": notice.source_id,
+        # The fixture name is already in this record, so the path inside the
+        # fixture is enough and stays the same in every clone.
+        trace.write(now_iso, "ingest", {"path": notice_path.relative_to(fixture).as_posix(), "source_id": notice.source_id,
                                         "sha256": snapshot_sha, "deadline": notice.deadline})
 
         findings = diff_notice(prior, notice)
@@ -160,10 +179,10 @@ def run_fixture(
             prefs,
             step_now,
             snapshot_sha,
-            snapshot_path=str(notice_path),
+            snapshot_path=portable_path(notice_path),
             consistency=consistency,
         )
-        latest_evidence = evidence_sha256(snapshot_sha, findings, str(notice_path))
+        latest_evidence = evidence_sha256(snapshot_sha, findings, portable_path(notice_path))
         trace.write(now_iso, "decision", {"state": decision.state, "reasons": decision.reasons,
                                            "evidence_sha256": latest_evidence})
 
@@ -196,7 +215,7 @@ def run_fixture(
                         status=PROPOSED,
                         fields=["repo"],
                         summary="커밋 작성자 이메일을 정리하고 이력을 다시 씁니다. 정리 전에는 푸시와 제출 링크 생성을 막습니다.",
-                        evidence=[{"offenders": repo["offenders"], "fix_dir": str(fix_dir)}],
+                        evidence=[{"offenders": repo["offenders"], "fix_dir": _run_relative(fix_dir, out)}],
                         created_at=now_iso,
                         evidence_sha256=latest_evidence,
                     )
@@ -251,7 +270,7 @@ def run_fixture(
                         notice=notice,
                         decision=decision,
                         now=now_iso,
-                        source_path=str(notice_path),
+                        source_path=portable_path(notice_path),
                         prefs=prefs,
                     )
                     written = write_artifacts(artifacts_dir, decision.artifact_kinds, ctx)
@@ -278,7 +297,7 @@ def run_fixture(
         results.append(step_result)
         final_state = decision.state
         trace.write(now_iso, "step_finished", {"state": decision.state,
-                                                "artifacts": step_result.artifact_paths})
+                                                "artifacts": [_run_relative(path, out) for path in step_result.artifact_paths]})
 
         # Roll the notice into the state the next step compares against.
         prior = PriorState(
@@ -303,7 +322,7 @@ def run_fixture(
         "state": final_state,
         "expect_state": meta.get("expect_state"),
         "submission_blocked": submission_blocked,
-        "artifacts": all_artifacts,
+        "artifacts": [_run_relative(path, out) for path in all_artifacts],
         "steps": [
             {
                 "index": step.index,
@@ -314,14 +333,15 @@ def run_fixture(
                 "actions": step.actions,
                 "withdrawn": step.withdrawn,
                 "execution": step.execution,
-                "artifacts": step.artifact_paths,
+                "artifacts": [_run_relative(path, out) for path in step.artifact_paths],
             }
             for step in results
         ],
     }
     summary_path = out / "summary.json"
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
-    trace.write(to_iso(now), "run_finished", {"state": final_state, "artifacts": all_artifacts})
+    trace.write(to_iso(now), "run_finished", {"state": final_state,
+                                             "artifacts": [_run_relative(path, out) for path in all_artifacts]})
     store.close()
 
     return RunResult(
