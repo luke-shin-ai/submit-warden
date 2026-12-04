@@ -1,0 +1,19 @@
+{
+  "title": "[전북] 2026년 지역기업 성장사다리 지원사업(수출새싹기업 지원사업) 수출물류비 지원 모집 수정 공고",
+  "deadline": "2026-11-20",
+  "deadline_quote": "신청기간: 2026.11.02 ~ 2026.11.20",
+  "eligibility": [
+    "사업자등록증상 본사가 전북 도내 소재, 전북 주력 산업 분야 KSIC 코드 보유 중소기업이면서 전년도 수출실적 보유기업"
+  ],
+  "required_fields": [
+    "수출물류비 세부내역",
+    "[서식 6]"
+  ],
+  "attachments": [
+    "01. 2026년 전북 지역기업 성장사다리 지원사업(수출새싹기업 지원사업) 수출물류비 지원 모집 수정공고.pdf"
+  ],
+  "notes": "",
+  "missing_keys": [],
+  "model": "google_genai:gemini-3.5-flash-lite",
+  "source": "reader subagent (deepagents task)"
+}

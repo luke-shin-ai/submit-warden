@@ -1,0 +1,10 @@
+{
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127642",
+  "fetched_at": "2026-12-04T23:17:02+09:00",
+  "text_sha256": "888db5231bd8da53d4dab32363eec82075873dac09486b4037c37f4b909bf17f",
+  "stored_html": "page-888db5231bd8.excerpt.html",
+  "stored_note": "본문 구역 발췌",
+  "bytes": 100574,
+  "user_agent": "SubmitWarden/0.1 (reproduction check; contact: repository owner)",
+  "method": "GET (read only)"
+}
