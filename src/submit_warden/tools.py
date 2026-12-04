@@ -55,13 +55,15 @@ def build_tools(session: Session) -> list:
         return _json(session.decide())
 
     @tool
-    def propose_action(kind: str, summary: str) -> str:
-        """Prepare an action that waits for the user's approval.
+    def propose_action(kind: str, summary: str, approved_evidence: str) -> str:
+        """Prepare and run one action, gated by the human.
 
-        This tool is paused by HumanInTheLoopMiddleware before it runs. The
-        approval is bound to the evidence hash of the current snapshot.
+        Pass the evidence_sha256 that decide_state returned. This tool is
+        paused by HumanInTheLoopMiddleware before it runs, so the human sees
+        the hash they are approving. The body recomputes the current hash and
+        refuses to write anything when it differs.
         """
-        return _json(session.propose(kind=kind, summary=summary))
+        return _json(session.propose_and_execute(kind=kind, summary=summary, approved_evidence=approved_evidence))
 
     @tool
     def withdraw_action(action_id: str, reason: str) -> str:

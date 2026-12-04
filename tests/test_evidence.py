@@ -77,6 +77,21 @@ def test_withdrawn_action_cannot_execute_later(tmp_path: Path):
     assert execution["executed"] is False
 
 
+def test_gated_tool_rechecks_hash_before_writing(tmp_path: Path):
+    """The single approval step in the agent path also blocks on stale evidence."""
+    session, fixture_dir = make_session(tmp_path, "01_deadline_moved")
+    session.load(str(fixture_dir / "notice_01.html"))
+    session.decide()
+    approved = session.evidence_hash
+
+    session.load(str(FIXTURES / "06_late_approval_blocked" / "notice_02.html"))
+    session.decide()
+    outcome = session.propose_and_execute("prepare_submission", "승인 카드", approved)
+    assert outcome["execution"]["executed"] is False
+    assert outcome["execution"]["status"] == WITHDRAWN
+    assert not (tmp_path / "artifacts").exists() or not any((tmp_path / "artifacts").rglob("*.md"))
+
+
 def test_replay_is_reproducible(tmp_path: Path):
     first = run_fixture(FIXTURES / "01_deadline_moved", tmp_path / "a")
     second = run_fixture(FIXTURES / "01_deadline_moved", tmp_path / "b")
