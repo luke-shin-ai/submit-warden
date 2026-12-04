@@ -25,7 +25,7 @@
       "evidence_sha256": "5542cd49948183973c1dfe49a7927efc32a27a68d9f018736be8a54f43c10e67"
     }
   ],
-  "artifacts_dir": "/workspace/hackathons/langchain-korea-2026/submit-warden/runs/live/10_public_grant_correction/artifacts",
+  "artifacts_dir": "artifacts",
   "artifacts": [
     "artifacts/langchain-2026/붙여넣을본문.txt",
     "artifacts/langchain-2026/재확인일정.md",
