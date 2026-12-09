@@ -1,0 +1,23 @@
+{
+  "id": "KW-06",
+  "contest": "k-water-2026",
+  "contest_name": "제5회 대국민 K-water AI 경진대회",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "required_field",
+  "action_group": "hold",
+  "expected_action": "hold",
+  "expected_state": "HELD",
+  "observed_at": "2026-12-05T23:30:00+09:00",
+  "notice_posted_at": "2026-12-05T23:00:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "hackathons/k-water-2026/SPEC-VERIFIED-2026-12-05.md 2절",
+  "evidence_excerpt": "키트의 `zipcheck.py`는 ZIP 32GiB, 해제 64GiB로 검사한다. 대회 페이지 규칙은 ZIP 20GB 이하다. 실제로는 20GB가 상한이므로 웹 규칙을 따른다.",
+  "rationale": "두 공식 출처가 같은 필드에서 다른 값을 말한다. 한쪽을 골라 단정하지 않고 원문 두 곳을 나란히 두고 보류한다.",
+  "prior_state_path": "eval/cases/KW-06/prior_state.json",
+  "notice_path": "eval/cases/KW-06/notice_01.json"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "QNX-04",
+  "contest": "qnx-2026",
+  "contest_name": "QNX Global Hackathon 2026",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "prize_summary",
+  "action_group": "silent",
+  "expected_action": "silent",
+  "expected_state": "SILENT",
+  "observed_at": "2026-11-26T01:00:00+09:00",
+  "notice_posted_at": "2026-11-26T00:20:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "https://qnx.devpost.com/rules 상금 표, 규칙 원문 재확인",
+  "evidence_excerpt": "10,000 + (4,000x5) + (2,000x5) + (1,000x3) + (3,500x2) = $50,000, 현금 슬롯 16개. (11-25 4차 스캔의 $47,000 / 15슬롯은 오기다.)",
+  "rationale": "상금 요약의 오기가 바로잡힌 것이고 마감, 제출 형식, 심사 기준, 자격은 그대로다. 상금 숫자는 판단 대상 필드가 아니므로 프로필 A에게도 알리지 않는다.",
+  "prior_state_path": "eval/cases/QNX-04/prior_state.json",
+  "notice_path": "eval/cases/QNX-04/notice_01.json"
+}

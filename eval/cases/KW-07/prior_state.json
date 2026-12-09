@@ -1,0 +1,33 @@
+{
+  "contest_id": "k-water-2026",
+  "name": "제5회 대국민 K-water AI 경진대회",
+  "deadline": "2026-12-13T10:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "submission.jsonl",
+    "evidence",
+    "prevention",
+    "references",
+    "risk_level"
+  ],
+  "judging_criteria": [],
+  "submission_status": "submitted",
+  "submission_count": 1,
+  "last_submitted_at": "2026-12-09T07:02:00+09:00",
+  "locked_sha": "9f2c1ab",
+  "body": "6회차 재제출 안내. 마감은 2026-12-13 10:00이고 마감 시점에 최고 점수가 자동 지정됩니다.",
+  "last_notice_sha256": null,
+  "open_actions": [
+    {
+      "action_id": "act_88b1d0c4",
+      "kind": "prepare_submission",
+      "status": "PROPOSED",
+      "fields": [
+        "deadline"
+      ],
+      "evidence_sha256": "1c77aa02"
+    }
+  ]
+}

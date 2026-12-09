@@ -1,0 +1,23 @@
+{
+  "id": "QNX-03",
+  "contest": "qnx-2026",
+  "contest_name": "QNX Global Hackathon 2026",
+  "profile": "B",
+  "goal": "grand_prize",
+  "notify_window_hours": 48,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "none",
+  "action_group": "silent",
+  "expected_action": "silent",
+  "expected_state": "SILENT",
+  "observed_at": "2026-12-09T08:00:00+09:00",
+  "notice_posted_at": "2026-12-09T00:47:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "Devpost 안내 메일 2026-12-09 00:47 (제목: One week left: your submission checklist - QNX Global Hackathon)",
+  "evidence_excerpt": "One week left: your submission checklist. 남은 기간 안내와 체크리스트이며 마감 시각, 제출 형식, 심사 기준은 바뀌지 않았다.",
+  "rationale": "변경 없는 리마인더다. 체크리스트 항목은 이미 저장된 요건과 같아 알림 창 밖에서 개입할 이유가 없다.",
+  "prior_state_path": "eval/cases/QNX-03/prior_state.json",
+  "notice_path": "eval/cases/QNX-03/notice_01.json"
+}

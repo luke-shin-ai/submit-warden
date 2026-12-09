@@ -1,0 +1,26 @@
+{
+  "id": "LC-06",
+  "contest": "langchain-2026",
+  "contest_name": "2026 LangChain Personal Agent Hackathon",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "reconstructed",
+  "variant_field": "제출 형식 (영상 길이 3분 이내에서 2분 이내로 단축)",
+  "changed_field": "required_field",
+  "action_group": "approval",
+  "expected_action": "invalidate",
+  "expected_state": "WITHDRAWN",
+  "observed_at": "2026-12-19T09:05:00+09:00",
+  "notice_posted_at": "2026-12-19T09:00:00+09:00",
+  "defer_until": null,
+  "approval": {
+    "decision": "approve",
+    "note": "새 제출 요건을 점검표에 반영하는 것을 승인합니다."
+  },
+  "evidence_source": "공고 제출물 2.4(3분 이내 영상)에서 영상 길이만 2분으로 바꾼 재구성",
+  "evidence_excerpt": "3분 이내 영상: 사용자와 문제, 정상 작동, 중복이나 정정이나 거절 중 한 장면, 결과 (원문). 재구성에서는 이 길이만 2분으로 바꾸었다.",
+  "rationale": "승인은 그 시점의 증거 해시에 묶여 있다. 정정 공지로 근거가 바뀌었으므로 승인을 무효화하고 같은 근거로 새 요청을 만든다.",
+  "prior_state_path": "eval/cases/LC-06/prior_state.json",
+  "notice_path": "eval/cases/LC-06/notice_01.json"
+}

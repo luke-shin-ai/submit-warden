@@ -1,0 +1,17 @@
+{
+  "contest_id": "smartcity-ai-2026",
+  "title": "수정본 업로드 승인 요청 (27차 개정)",
+  "deadline": "2026-12-14T18:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "제안서 본문",
+    "첨부 10개 이내 (ZIP, JPG, PNG, MP4, PDF)"
+  ],
+  "judging_criteria": [],
+  "body": "수정본 업로드 안내. 접수 마감은 2026-12-14 18:00이고 그 전까지 접수확인 및 수정에서 다시 올릴 수 있습니다.",
+  "source_url": "https://smartcity-ai.kr",
+  "retrieved_at": "2026-12-04T17:00:00+09:00",
+  "source_id": "notice_01"
+}

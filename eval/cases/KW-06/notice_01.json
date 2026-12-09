@@ -1,0 +1,16 @@
+{
+  "contest_id": "k-water-2026",
+  "title": "ZIP 상한 불일치: 웹 규칙 20GB, 로컬 키트 32GiB",
+  "deadline": "2026-12-13T10:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "submission.zip (ZIP 상한 불일치)"
+  ],
+  "judging_criteria": [],
+  "body": "키트의 `zipcheck.py`는 ZIP 32GiB, 해제 64GiB로 검사한다. 대회 페이지 규칙은 ZIP 20GB 이하다. 실제로는 20GB가 상한이므로 웹 규칙을 따른다.",
+  "source_url": "https://hackathon.imaginationgroup.co.kr/kwater",
+  "retrieved_at": "2026-12-05T23:30:00+09:00",
+  "source_id": "notice_01"
+}

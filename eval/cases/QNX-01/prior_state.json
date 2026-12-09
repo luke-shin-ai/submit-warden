@@ -1,0 +1,23 @@
+{
+  "contest_id": "qnx-2026",
+  "name": "QNX Global Hackathon 2026",
+  "deadline": "2026-12-16T04:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "공개 저장소, LICENSE",
+    "카테고리 1개",
+    "빌드와 실행 안내",
+    "설명문",
+    "데모 영상(호스팅 미정)"
+  ],
+  "judging_criteria": [],
+  "submission_status": "draft",
+  "submission_count": 0,
+  "last_submitted_at": null,
+  "locked_sha": null,
+  "body": "should be less than three (3) minutes. Judges are not required to watch beyond three minutes / must be uploaded to and made publicly visible on YouTube",
+  "last_notice_sha256": null,
+  "open_actions": []
+}

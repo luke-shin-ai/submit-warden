@@ -1,0 +1,22 @@
+{
+  "contest_id": "k-water-2026",
+  "title": "출력 스키마 확정: 필드 정의와 additionalProperties",
+  "deadline": "2026-12-13T10:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "submission.jsonl",
+    "evidence",
+    "prevention",
+    "references",
+    "risk_level",
+    "scene_evidence(240자)",
+    "스키마에 없는 필드 금지"
+  ],
+  "judging_criteria": [],
+  "body": "필드 정의는 evidence(240자), prevention(480자), references(0~3), risk_level, scene_evidence(240자)뿐이고 additionalProperties: false라서 없는 필드를 넣으면 그 줄이 무효다.",
+  "source_url": "https://hackathon.imaginationgroup.co.kr/kwater",
+  "retrieved_at": "2026-12-05T23:00:00+09:00",
+  "source_id": "notice_01"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "QNX-01",
+  "contest": "qnx-2026",
+  "contest_name": "QNX Global Hackathon 2026",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "required_field",
+  "action_group": "act",
+  "expected_action": "act",
+  "expected_state": "PROPOSED",
+  "observed_at": "2026-11-26T00:30:00+09:00",
+  "notice_posted_at": "2026-11-26T00:20:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "https://qnx.devpost.com/rules (2026-11-26 00:20 확인)",
+  "evidence_excerpt": "should be less than three (3) minutes. Judges are not required to watch beyond three minutes / must be uploaded to and made publicly visible on YouTube",
+  "rationale": "영상 호스팅과 길이가 제출 형식으로 고정되어 다시 제작해야 한다. 제출 형식 변경은 A와 B 모두 행동한다.",
+  "prior_state_path": "eval/cases/QNX-01/prior_state.json",
+  "notice_path": "eval/cases/QNX-01/notice_01.json"
+}

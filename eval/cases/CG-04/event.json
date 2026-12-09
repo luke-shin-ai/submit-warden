@@ -1,0 +1,23 @@
+{
+  "id": "CG-04",
+  "contest": "codegeist-2026",
+  "contest_name": "Codegeist 2026: Build with context. Ship with confidence.",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "required_field",
+  "action_group": "hold",
+  "expected_action": "hold",
+  "expected_state": "HELD",
+  "observed_at": "2026-11-18T10:30:00+09:00",
+  "notice_posted_at": "2026-11-18T09:30:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "hackathons/codegeist-2026-atlassian/rules-and-specs.md 5절 (Forge 문서 인용)",
+  "evidence_excerpt": "manifest에 라이선스가 있거나 Marketplace 목록 심사에 제출된 앱은 설치 링크로 공유할 수 없다. 심사위원용 설치 링크와 Marketplace 보너스를 같은 앱으로 동시에 충족할 수 없다.",
+  "rationale": "두 필수 요건이 같은 앱에서 서로를 막는다. 하나를 골라 단정하지 않고 원문 두 곳을 보여 주며 보류한다.",
+  "prior_state_path": "eval/cases/CG-04/prior_state.json",
+  "notice_path": "eval/cases/CG-04/notice_01.json"
+}

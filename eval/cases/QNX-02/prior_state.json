@@ -1,0 +1,23 @@
+{
+  "contest_id": "qnx-2026",
+  "name": "QNX Global Hackathon 2026",
+  "deadline": "2026-12-16T04:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "공개 저장소, LICENSE",
+    "카테고리 1개",
+    "빌드와 실행 안내",
+    "설명문",
+    "YouTube 영상 3분 이내"
+  ],
+  "judging_criteria": [],
+  "submission_status": "draft",
+  "submission_count": 0,
+  "last_submitted_at": null,
+  "locked_sha": null,
+  "body": "must be public and open source by including an open source license file. This license should be detectable and visible at the top of the repository page (in the About section).",
+  "last_notice_sha256": null,
+  "open_actions": []
+}

@@ -1,0 +1,24 @@
+{
+  "contest_id": "k-water-2026",
+  "title": "Private 채점 범위: Public 상위 20팀",
+  "deadline": "2026-12-13T10:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "submission.jsonl",
+    "evidence",
+    "prevention",
+    "references",
+    "risk_level"
+  ],
+  "judging_criteria": [
+    "정량 70점 = Macro F1 x 70",
+    "LLM 30점",
+    "Public 200장, Private 300장은 Public 상위 20팀만 채점"
+  ],
+  "body": "Public 200장, Private 300장. Private은 Public 상위 20팀만 채점.",
+  "source_url": "https://hackathon.imaginationgroup.co.kr/kwater",
+  "retrieved_at": "2026-12-05T16:30:00+09:00",
+  "source_id": "notice_01"
+}

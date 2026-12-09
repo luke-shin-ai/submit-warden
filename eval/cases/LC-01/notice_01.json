@@ -1,0 +1,19 @@
+{
+  "contest_id": "langchain-2026",
+  "title": "운영진 회신: 기존 공개 코드 활용 범위와 Deep Agents 필수 범위",
+  "deadline": "2026-12-21T20:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "10쪽 설명서",
+    "3분 이내 영상",
+    "고정 커밋 또는 ZIP, README, 예제 데이터",
+    "핵심 기능은 대회 기간에 deepagents로 구현"
+  ],
+  "judging_criteria": [],
+  "body": "대회 시작 전에 준비해 두신 뼈대 코드를 바탕으로 대회 기간에 핵심 기능을 구현하시는 것은 가능합니다. 다만 핵심 기능은 반드시 deepagents로 구현해 주셔야 합니다.",
+  "source_url": "https://aifactory.space/ko/competitions/9326",
+  "retrieved_at": "2026-12-09T08:47:00+09:00",
+  "source_id": "notice_01"
+}

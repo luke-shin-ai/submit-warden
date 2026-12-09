@@ -1,0 +1,19 @@
+{
+  "contest_id": "relate-2026",
+  "title": "규칙 갱신(2026-11-13): 저장소에 GitHub topic relate 필수",
+  "deadline": "2026-12-12T11:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "공개 저장소, topic relate",
+    "설치 안내",
+    "2분 이내 영상 또는 동작 데모 링크",
+    "AI 도구 고지"
+  ],
+  "judging_criteria": [],
+  "body": "public repository must be tagged with the GitHub topic relate (Sections 3 and 4). 심사·발표 종료까지 public + tag 유지.",
+  "source_url": "https://relate.devpost.com/rules",
+  "retrieved_at": "2026-11-22T19:10:00+09:00",
+  "source_id": "notice_01"
+}

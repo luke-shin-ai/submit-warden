@@ -1,0 +1,23 @@
+{
+  "id": "KW-05",
+  "contest": "k-water-2026",
+  "contest_name": "제5회 대국민 K-water AI 경진대회",
+  "profile": "C",
+  "goal": "participation",
+  "notify_window_hours": 720,
+  "source_type": "reconstructed",
+  "variant_field": "본문 문구 (FAQ 답변의 오탈자 수정)",
+  "changed_field": "body",
+  "action_group": "silent",
+  "expected_action": "silent",
+  "expected_state": "SILENT",
+  "observed_at": "2026-12-09T10:05:00+09:00",
+  "notice_posted_at": "2026-12-09T10:00:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "FAQ 두 건(sample_id 접두부는 사고 식별자가 아님) 문장에서 오탈자만 고친 재구성",
+  "evidence_excerpt": "학습 사진의 sample_id에서 S16처럼 앞에 붙는 부분은 동일한 사고 사례를 나타내는 표기가 아닙니다 (원문). 재구성에서는 조사와 띄어쓰기만 고쳤다.",
+  "rationale": "본문 문장만 바뀌었고 판단 대상 필드는 그대로다. 이미 제출을 마친 프로필 C에게는 알릴 이유가 없다.",
+  "prior_state_path": "eval/cases/KW-05/prior_state.json",
+  "notice_path": "eval/cases/KW-05/notice_01.json"
+}

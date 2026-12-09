@@ -1,0 +1,23 @@
+{
+  "id": "LC-03",
+  "contest": "langchain-2026",
+  "contest_name": "2026 LangChain Personal Agent Hackathon",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "duplicate",
+  "action_group": "silent",
+  "expected_action": "silent",
+  "expected_state": "SILENT",
+  "observed_at": "2026-12-09T08:47:00+09:00",
+  "notice_posted_at": "2026-12-07T20:00:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "hackathons/langchain-korea-2026/REQUIREMENTS-2026-12-09.md 0절",
+  "evidence_excerpt": "규칙과 심사표는 2026-12-07 20:00 공개본 그대로다. 오늘 대회 페이지에서 다시 읽어 확인했고, 12-05에 확인한 초안과 달라진 항목은 없었다.",
+  "rationale": "같은 문서를 다시 받았다. 해시가 같고 비교할 필드에 변경이 없으므로 침묵한다.",
+  "prior_state_path": "eval/cases/LC-03/prior_state.json",
+  "notice_path": "eval/cases/LC-03/notice_01.json"
+}

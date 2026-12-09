@@ -1,0 +1,26 @@
+{
+  "id": "SC-04",
+  "contest": "smartcity-ai-2026",
+  "contest_name": "국가시범도시 AI 공모전 Track 01 냄새의 이력서",
+  "profile": "C",
+  "goal": "participation",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "submission_status",
+  "action_group": "approval",
+  "expected_action": "cancel",
+  "expected_state": "WITHDRAWN",
+  "observed_at": "2026-12-04T17:00:00+09:00",
+  "notice_posted_at": "2026-12-04T16:30:00+09:00",
+  "defer_until": null,
+  "approval": {
+    "decision": "withdraw",
+    "note": "이번 수정본 업로드는 하지 않습니다. 접수본을 그대로 둡니다."
+  },
+  "evidence_source": "hackathons/smartcity-ai-2026/APPLICATION-STATUS-2026-12-04.md 1절",
+  "evidence_excerpt": "접수번호: AI26-I-**** / 접수일시: 2026.12.04. 14:50 / 최종 수정 2026.12.04. 16:28 / 상태 접수완료. 마감 전까지 [접수확인 및 수정]에서 다시 수정·삭제 가능.",
+  "rationale": "사용자가 승인 요청을 스스로 취소했다. 요청을 WITHDRAWN 으로 닫고 접수본을 건드리지 않는다.",
+  "prior_state_path": "eval/cases/SC-04/prior_state.json",
+  "notice_path": "eval/cases/SC-04/notice_01.json"
+}

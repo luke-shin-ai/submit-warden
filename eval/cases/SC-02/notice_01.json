@@ -1,0 +1,17 @@
+{
+  "contest_id": "smartcity-ai-2026",
+  "title": "공모요강 예시 문구 수정",
+  "deadline": "2026-12-14T18:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "제안서 본문",
+    "첨부 10개 이내 (ZIP, JPG, PNG, MP4, PDF)"
+  ],
+  "judging_criteria": [],
+  "body": "4-4 필요기술: 발생 경로 예측, 대기오염물질 분석, 확산 예측, 영향 평가.",
+  "source_url": "https://smartcity-ai.kr",
+  "retrieved_at": "2026-12-09T14:10:00+09:00",
+  "source_id": "notice_01"
+}

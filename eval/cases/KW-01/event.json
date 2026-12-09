@@ -1,0 +1,23 @@
+{
+  "id": "KW-01",
+  "contest": "k-water-2026",
+  "contest_name": "제5회 대국민 K-water AI 경진대회",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "judging_criteria",
+  "action_group": "act",
+  "expected_action": "act",
+  "expected_state": "PROPOSED",
+  "observed_at": "2026-12-05T19:00:00+09:00",
+  "notice_posted_at": "2026-12-05T18:00:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "hackathons/k-water-2026/SPEC-VERIFIED-2026-12-05.md 1절",
+  "evidence_excerpt": "LLM 평가 30점 = 서로 다른 LLM 3종이 사진과 출력 1,2,4,5번을 받아 2,4,5번을 상(3)/중(2)/하(1)/미흡(0)으로 채점, 3종 평균. 비중은 판단 근거 40%(12점), 예방수칙 40%(12점), 출처 20%(6점).",
+  "rationale": "심사 기준의 세부 배점이 공개되어 문장 구성 우선순위가 바뀐다. 대상 목표 A는 심사 기준 변경에 행동한다.",
+  "prior_state_path": "eval/cases/KW-01/prior_state.json",
+  "notice_path": "eval/cases/KW-01/notice_01.json"
+}

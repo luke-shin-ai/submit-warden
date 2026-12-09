@@ -1,0 +1,23 @@
+{
+  "id": "QNX-02",
+  "contest": "qnx-2026",
+  "contest_name": "QNX Global Hackathon 2026",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "required_field",
+  "action_group": "act",
+  "expected_action": "act",
+  "expected_state": "PROPOSED",
+  "observed_at": "2026-11-26T00:40:00+09:00",
+  "notice_posted_at": "2026-11-26T00:20:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "https://qnx.devpost.com/rules 제출물 요건",
+  "evidence_excerpt": "must be public and open source by including an open source license file. This license should be detectable and visible at the top of the repository page (in the About section).",
+  "rationale": "LICENSE 파일 존재만으로는 부족하고 About 노출이 필요해 저장소 설정을 고쳐야 한다. 제출 형식 변경이므로 행동한다.",
+  "prior_state_path": "eval/cases/QNX-02/prior_state.json",
+  "notice_path": "eval/cases/QNX-02/notice_01.json"
+}

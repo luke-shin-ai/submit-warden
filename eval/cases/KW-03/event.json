@@ -1,0 +1,23 @@
+{
+  "id": "KW-03",
+  "contest": "k-water-2026",
+  "contest_name": "제5회 대국민 K-water AI 경진대회",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "judging_criteria",
+  "action_group": "act",
+  "expected_action": "act",
+  "expected_state": "PROPOSED",
+  "observed_at": "2026-12-05T16:30:00+09:00",
+  "notice_posted_at": "2026-12-05T16:00:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "hackathons/k-water-2026/SPEC-VERIFIED-2026-12-05.md 1절",
+  "evidence_excerpt": "Public 200장, Private 300장. Private은 Public 상위 20팀만 채점.",
+  "rationale": "채점 범위가 좁아져 점수 궤적과 남은 제출 계획을 다시 계산해야 한다. 대상 목표 A는 심사 기준 변경에 행동한다.",
+  "prior_state_path": "eval/cases/KW-03/prior_state.json",
+  "notice_path": "eval/cases/KW-03/notice_01.json"
+}

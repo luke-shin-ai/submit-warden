@@ -1,0 +1,23 @@
+{
+  "id": "CG-02",
+  "contest": "codegeist-2026",
+  "contest_name": "Codegeist 2026: Build with context. Ship with confidence.",
+  "profile": "B",
+  "goal": "grand_prize",
+  "notify_window_hours": 48,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "none",
+  "action_group": "silent",
+  "expected_action": "silent",
+  "expected_state": "SILENT",
+  "observed_at": "2026-12-02T08:00:00+09:00",
+  "notice_posted_at": "2026-12-02T02:02:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "Devpost 안내 메일 2026-12-02 02:02 (제목: Still deciding what to build for the Assignable Agents bonus category)",
+  "evidence_excerpt": "보너스 카테고리 소개와 아이디어 안내. 상금 표의 Best Agents $1,500 x 6 과 제출 요건은 그대로다.",
+  "rationale": "이미 공개된 보너스 카테고리를 소개하는 홍보 메일이다. 새 요건이 없어 침묵한다.",
+  "prior_state_path": "eval/cases/CG-02/prior_state.json",
+  "notice_path": "eval/cases/CG-02/notice_01.json"
+}

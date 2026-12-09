@@ -1,0 +1,20 @@
+{
+  "contest_id": "relate-2026",
+  "title": "신규성 조항 충돌: 규칙과 Overview",
+  "deadline": "2026-12-12T11:00:00+09:00",
+  "eligibility": [
+    "규칙: New projects only, 이전 프로젝트 불가",
+    "Overview: 신규 또는 기존 확장 모두 환영"
+  ],
+  "required_fields": [
+    "공개 저장소, topic relate",
+    "설치 안내",
+    "2분 이내 영상 또는 동작 데모 링크",
+    "AI 도구 고지"
+  ],
+  "judging_criteria": [],
+  "body": "규칙 §3: New projects only. The project must be started on or after November 11, 2026. Pre-existing projects will not be accepted. Overview: Your project can be new or extend something you already have.",
+  "source_url": "https://relate.devpost.com/rules",
+  "retrieved_at": "2026-11-22T19:25:00+09:00",
+  "source_id": "notice_01"
+}

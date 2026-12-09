@@ -1,0 +1,26 @@
+{
+  "id": "KW-07",
+  "contest": "k-water-2026",
+  "contest_name": "제5회 대국민 K-water AI 경진대회",
+  "profile": "C",
+  "goal": "participation",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "submission_status",
+  "action_group": "approval",
+  "expected_action": "reject",
+  "expected_state": "REJECTED",
+  "observed_at": "2026-12-09T07:10:00+09:00",
+  "notice_posted_at": "2026-12-09T07:02:00+09:00",
+  "defer_until": null,
+  "approval": {
+    "decision": "reject",
+    "note": "마감 시점 최고 점수가 자동 지정되므로 추가 제출은 하지 않습니다."
+  },
+  "evidence_source": "hackathons/k-water-2026/RETROSPECTIVE-2026-12-09.md 1절",
+  "evidence_excerpt": "마감까지 추가 제출은 하지 않는다. 12-13 10:00까지 직접 지정하지 않으면 Public 최고점이 자동 지정되고, 이미 그 상태다.",
+  "rationale": "이미 제출을 마쳤고 자동 지정 규칙으로 최고점이 유지된다. 사용자가 재제출 승인 요청을 거절했으므로 REJECTED 로 남기고 다시 요청하지 않는다.",
+  "prior_state_path": "eval/cases/KW-07/prior_state.json",
+  "notice_path": "eval/cases/KW-07/notice_01.json"
+}

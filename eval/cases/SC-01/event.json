@@ -1,0 +1,23 @@
+{
+  "id": "SC-01",
+  "contest": "smartcity-ai-2026",
+  "contest_name": "국가시범도시 AI 공모전 Track 01 냄새의 이력서",
+  "profile": "C",
+  "goal": "participation",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "required_field",
+  "action_group": "act",
+  "expected_action": "act",
+  "expected_state": "PROPOSED",
+  "observed_at": "2026-12-04T16:30:00+09:00",
+  "notice_posted_at": "2026-12-03T19:54:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "hackathons/smartcity-ai-2026/SUBMISSION-v17.md 1절 (공모요강 제출규격 표, 접수 폼 검증 설정)",
+  "evidence_excerpt": "첨부 형식 ZIP, JPG, PNG, MP4, PDF 만 / HTML 불가 / 파일당 크기 25MB / 첨부 개수 최대 10개. 폼 설정: attachmentExt:[zip,jpg,jpeg,png,mp4,pdf]",
+  "rationale": "제출 형식이 확정되어 접수본을 다시 올려야 한다. 이미 제출한 프로필 C는 재업로드가 이전 접수본을 대체한다는 경고와 함께 승인 요청으로 올린다.",
+  "prior_state_path": "eval/cases/SC-01/prior_state.json",
+  "notice_path": "eval/cases/SC-01/notice_01.json"
+}

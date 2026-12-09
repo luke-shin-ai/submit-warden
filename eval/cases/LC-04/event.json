@@ -1,0 +1,23 @@
+{
+  "id": "LC-04",
+  "contest": "langchain-2026",
+  "contest_name": "2026 LangChain Personal Agent Hackathon",
+  "profile": "B",
+  "goal": "grand_prize",
+  "notify_window_hours": 48,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "body",
+  "action_group": "silent",
+  "expected_action": "silent",
+  "expected_state": "SILENT",
+  "observed_at": "2026-12-08T09:00:00+09:00",
+  "notice_posted_at": "2026-12-07T21:14:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "hackathons/langchain-korea-2026/REQUIREMENTS-2026-12-09.md 1절, 7절",
+  "evidence_excerpt": "대상: https://www.youtube.com/watch?v=YCnjo6rSJq0 (「2026 LangChain Personal Agent Hackathon」 온라인 사전설명회, 2026-12-07 21:14 공개, 1:10:50)",
+  "rationale": "정보 제공 공지이고 마감, 제출 형식, 심사 기준 필드는 그대로다. 알림 창 밖에서도 개입할 이유가 없어 침묵한다.",
+  "prior_state_path": "eval/cases/LC-04/prior_state.json",
+  "notice_path": "eval/cases/LC-04/notice_01.json"
+}

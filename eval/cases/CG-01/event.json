@@ -1,0 +1,23 @@
+{
+  "id": "CG-01",
+  "contest": "codegeist-2026",
+  "contest_name": "Codegeist 2026: Build with context. Ship with confidence.",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "required_field",
+  "action_group": "act",
+  "expected_action": "act",
+  "expected_state": "PROPOSED",
+  "observed_at": "2026-11-18T10:00:00+09:00",
+  "notice_posted_at": "2026-11-18T09:30:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "https://codegeist.devpost.com/rules §4, hackathons/codegeist-2026-atlassian/rules-and-specs.md 7절",
+  "evidence_excerpt": "데모 영상 5분 미만(초과분은 심사 안 함), 실제 작동 화면 포함, YouTube 공개(public), 링크 제출. 제3자 상표·저작권물 금지.",
+  "rationale": "영상 길이 상한이 생겨 4분 30초 목표로 다시 편집해야 한다. 제출 형식 변경이므로 행동한다.",
+  "prior_state_path": "eval/cases/CG-01/prior_state.json",
+  "notice_path": "eval/cases/CG-01/notice_01.json"
+}

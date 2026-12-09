@@ -1,0 +1,22 @@
+{
+  "contest_id": "codegeist-2026",
+  "name": "Codegeist 2026: Build with context. Ship with confidence.",
+  "deadline": "2026-12-23T05:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "Forge 앱",
+    "설치 링크와 설치 지침",
+    "설명문",
+    "영상 5분 미만"
+  ],
+  "judging_criteria": [],
+  "submission_status": "draft",
+  "submission_count": 0,
+  "last_submitted_at": null,
+  "locked_sha": null,
+  "body": "보너스 카테고리 소개와 아이디어 안내. 상금 표의 Best Agents $1,500 x 6 과 제출 요건은 그대로다.",
+  "last_notice_sha256": null,
+  "open_actions": []
+}

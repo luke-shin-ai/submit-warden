@@ -1,0 +1,23 @@
+{
+  "id": "LC-02",
+  "contest": "langchain-2026",
+  "contest_name": "2026 LangChain Personal Agent Hackathon",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "reconstructed",
+  "variant_field": "마감일 (2026-12-21 20:00 에서 2026-12-18 20:00 으로 3일 앞당김)",
+  "changed_field": "deadline",
+  "action_group": "act",
+  "expected_action": "act",
+  "expected_state": "PROPOSED",
+  "observed_at": "2026-12-17T20:00:00+09:00",
+  "notice_posted_at": "2026-12-17T15:00:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "공고 일정 표(제출 마감 2026-12-21 20:00)에서 마감일만 2026-12-18 20:00 으로 바꾼 재구성",
+  "evidence_excerpt": "제출 마감 2026-12-21 20:00 (원문 일정). 재구성에서는 같은 문장의 날짜만 12월 18일로 바꾸었다.",
+  "rationale": "마감 변경은 목표와 무관하게 A와 B 모두 행동 대상이다. 관측 시점에 24시간이 남아 알림 창 안이므로 즉시 점검표를 다시 만들자는 요청을 올린다.",
+  "prior_state_path": "eval/cases/LC-02/prior_state.json",
+  "notice_path": "eval/cases/LC-02/notice_01.json"
+}

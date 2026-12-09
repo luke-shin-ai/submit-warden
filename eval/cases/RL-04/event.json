@@ -1,0 +1,23 @@
+{
+  "id": "RL-04",
+  "contest": "relate-2026",
+  "contest_name": "Relate by Neo4j Hackathon",
+  "profile": "B",
+  "goal": "grand_prize",
+  "notify_window_hours": 48,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "none",
+  "action_group": "silent",
+  "expected_action": "silent",
+  "expected_state": "SILENT",
+  "observed_at": "2026-12-09T12:00:00+09:00",
+  "notice_posted_at": "2026-12-09T11:02:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "Devpost 안내 메일 2026-12-09 11:02 (제목: Final call for submissions - Relate by Neo4j Hackathon)",
+  "evidence_excerpt": "There are only 3 days left to complete your submission for Relate by Neo4j Hackathon. 마감 시각(2026-12-12 11:00 KST)과 제출 요건은 바뀌지 않았다.",
+  "rationale": "변경 없는 마감 리마인더다. 남은 기간은 이미 저장된 마감에서 계산되므로 새 판단이 없다.",
+  "prior_state_path": "eval/cases/RL-04/prior_state.json",
+  "notice_path": "eval/cases/RL-04/notice_01.json"
+}

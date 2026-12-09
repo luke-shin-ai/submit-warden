@@ -1,0 +1,23 @@
+{
+  "id": "KI-01",
+  "contest": "kiroween-2026",
+  "contest_name": "Kiroween 2026",
+  "profile": "C",
+  "goal": "participation",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "submission_status",
+  "action_group": "silent",
+  "expected_action": "silent",
+  "expected_state": "SILENT",
+  "observed_at": "2026-12-05T08:00:00+09:00",
+  "notice_posted_at": "2026-12-05T07:18:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "Devpost 안내 메일 2026-12-05 07:18 (제목: Submissions are locked, Thank you, Kiroween builders!)",
+  "evidence_excerpt": "Submissions are locked. 제출 기간 종료 안내. 마감은 2026-12-05 07:00 KST 로 이미 지났고 제출 화면은 닫혔다.",
+  "rationale": "마감이 지나 제출 창이 닫혔다. 남은 행동이 없고 새 요구도 없으므로 침묵한다.",
+  "prior_state_path": "eval/cases/KI-01/prior_state.json",
+  "notice_path": "eval/cases/KI-01/notice_01.json"
+}

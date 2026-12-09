@@ -1,0 +1,23 @@
+{
+  "id": "SC-02",
+  "contest": "smartcity-ai-2026",
+  "contest_name": "국가시범도시 AI 공모전 Track 01 냄새의 이력서",
+  "profile": "C",
+  "goal": "participation",
+  "notify_window_hours": 720,
+  "source_type": "reconstructed",
+  "variant_field": "본문 문구 (공모요강 예시 문장 수정)",
+  "changed_field": "body",
+  "action_group": "silent",
+  "expected_action": "silent",
+  "expected_state": "SILENT",
+  "observed_at": "2026-12-09T14:10:00+09:00",
+  "notice_posted_at": "2026-12-09T14:00:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "공모요강 4-4 필요기술 예시 문장에서 표현만 다듬은 재구성",
+  "evidence_excerpt": "4-4 필요기술: 발생 경로 예측, 대기오염물질 분석, 확산 예측, 영향 평가 (원문). 재구성에서는 예시 문장의 표현만 바꾸었다.",
+  "rationale": "본문 문장만 바뀌었고 마감, 제출 형식, 심사 기준 필드는 그대로다. 침묵한다.",
+  "prior_state_path": "eval/cases/SC-02/prior_state.json",
+  "notice_path": "eval/cases/SC-02/notice_01.json"
+}

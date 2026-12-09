@@ -1,0 +1,23 @@
+{
+  "id": "RL-01",
+  "contest": "relate-2026",
+  "contest_name": "Relate by Neo4j Hackathon",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "required_field",
+  "action_group": "act",
+  "expected_action": "act",
+  "expected_state": "PROPOSED",
+  "observed_at": "2026-11-22T19:10:00+09:00",
+  "notice_posted_at": "2026-11-13T00:00:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "https://relate.devpost.com/rules (규칙 최종 갱신 2026-11-13), /updates",
+  "evidence_excerpt": "public repository must be tagged with the GitHub topic relate (Sections 3 and 4). 심사·발표 종료까지 public + tag 유지.",
+  "rationale": "저장소 토픽이 필수로 추가되어 제출 전에 설정을 고쳐야 한다. 제출 형식 변경이므로 A와 B 모두 행동한다.",
+  "prior_state_path": "eval/cases/RL-01/prior_state.json",
+  "notice_path": "eval/cases/RL-01/notice_01.json"
+}

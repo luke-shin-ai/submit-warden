@@ -1,0 +1,23 @@
+{
+  "id": "RL-02",
+  "contest": "relate-2026",
+  "contest_name": "Relate by Neo4j Hackathon",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "judging_criteria",
+  "action_group": "hold",
+  "expected_action": "hold",
+  "expected_state": "HELD",
+  "observed_at": "2026-11-22T19:20:00+09:00",
+  "notice_posted_at": "2026-11-22T19:10:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "https://relate.devpost.com/rules §5, Overview 배점표 (2026-11-22 19:10 확인)",
+  "evidence_excerpt": "규칙 §5: 5개 항목 weighted equally. Overview: Creativity 10 / Relate and connected context 30 / Functionality and completeness 25 / Usefulness 20 / Documentation and reproducibility 15. 규칙 §1: If they conflict, these Official Rules control.",
+  "rationale": "같은 심사 항목의 배점이 두 공식 화면에서 다르다. 어느 쪽을 최적화할지 단정할 수 없어 두 출처를 나란히 두고 보류한다.",
+  "prior_state_path": "eval/cases/RL-02/prior_state.json",
+  "notice_path": "eval/cases/RL-02/notice_01.json"
+}

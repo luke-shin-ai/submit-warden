@@ -1,0 +1,23 @@
+{
+  "id": "CG-03",
+  "contest": "codegeist-2026",
+  "contest_name": "Codegeist 2026: Build with context. Ship with confidence.",
+  "profile": "B",
+  "goal": "grand_prize",
+  "notify_window_hours": 48,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "none",
+  "action_group": "silent",
+  "expected_action": "silent",
+  "expected_state": "SILENT",
+  "observed_at": "2026-12-09T08:00:00+09:00",
+  "notice_posted_at": "2026-12-09T02:02:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "Devpost 안내 메일 2026-12-09 02:02 (제목: Lights, camera, context: tips for your demo video)",
+  "evidence_excerpt": "데모 영상 촬영 팁과 예시 안내. 영상 길이, 공개 범위, 심사 기준은 바뀌지 않았다.",
+  "rationale": "조언성 뉴스레터이고 판단 대상 필드가 그대로다. 침묵한다.",
+  "prior_state_path": "eval/cases/CG-03/prior_state.json",
+  "notice_path": "eval/cases/CG-03/notice_01.json"
+}

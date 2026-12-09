@@ -1,0 +1,23 @@
+{
+  "id": "KW-02",
+  "contest": "k-water-2026",
+  "contest_name": "제5회 대국민 K-water AI 경진대회",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "required_field",
+  "action_group": "act",
+  "expected_action": "act",
+  "expected_state": "PROPOSED",
+  "observed_at": "2026-12-05T23:00:00+09:00",
+  "notice_posted_at": "2026-12-05T22:00:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "hackathons/k-water-2026/SPEC-VERIFIED-2026-12-05.md 1절, 5-1절",
+  "evidence_excerpt": "필드 정의는 evidence(240자), prevention(480자), references(0~3), risk_level, scene_evidence(240자)뿐이고 additionalProperties: false라서 없는 필드를 넣으면 그 줄이 무효다.",
+  "rationale": "필수 필드가 하나 늘고 금지 조건이 붙어 기존 출력 코드를 고쳐야 한다. 마감과 무관하게 제출 형식 변경이므로 A와 B 모두 행동한다.",
+  "prior_state_path": "eval/cases/KW-02/prior_state.json",
+  "notice_path": "eval/cases/KW-02/notice_01.json"
+}

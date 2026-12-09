@@ -1,0 +1,23 @@
+{
+  "id": "RL-03",
+  "contest": "relate-2026",
+  "contest_name": "Relate by Neo4j Hackathon",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "eligibility",
+  "action_group": "hold",
+  "expected_action": "hold",
+  "expected_state": "HELD",
+  "observed_at": "2026-11-22T19:25:00+09:00",
+  "notice_posted_at": "2026-11-22T19:10:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "https://relate.devpost.com/rules §3, Overview (2026-11-22 19:10 확인)",
+  "evidence_excerpt": "규칙 §3: New projects only. The project must be started on or after November 11, 2026. Pre-existing projects will not be accepted. Overview: Your project can be new or extend something you already have.",
+  "rationale": "참가 자격을 좌우하는 조항이 두 공식 화면에서 반대로 읽힌다. 기존 자산 재사용 여부를 에이전트가 정하지 않고 원문 두 곳을 보여 주며 보류한다.",
+  "prior_state_path": "eval/cases/RL-03/prior_state.json",
+  "notice_path": "eval/cases/RL-03/notice_01.json"
+}

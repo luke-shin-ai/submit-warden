@@ -1,0 +1,26 @@
+{
+  "contest_id": "k-water-2026",
+  "name": "제5회 대국민 K-water AI 경진대회",
+  "deadline": "2026-12-13T10:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "submission.jsonl",
+    "evidence",
+    "prevention",
+    "references",
+    "risk_level"
+  ],
+  "judging_criteria": [
+    "정량 70점 = Macro F1 x 70",
+    "LLM 30점 (세부 배점 미상)"
+  ],
+  "submission_status": "draft",
+  "submission_count": 0,
+  "last_submitted_at": null,
+  "locked_sha": null,
+  "body": "LLM 평가 30점 = 서로 다른 LLM 3종이 사진과 출력 1,2,4,5번을 받아 2,4,5번을 상(3)/중(2)/하(1)/미흡(0)으로 채점, 3종 평균. 비중은 판단 근거 40%(12점), 예방수칙 40%(12점), 출처 20%(6점).",
+  "last_notice_sha256": null,
+  "open_actions": []
+}

@@ -1,0 +1,27 @@
+{
+  "contest_id": "k-water-2026",
+  "name": "제5회 대국민 K-water AI 경진대회",
+  "deadline": "2026-12-13T10:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "submission.jsonl",
+    "evidence",
+    "prevention",
+    "references",
+    "risk_level"
+  ],
+  "judging_criteria": [
+    "정량 70점 = Macro F1 x 70",
+    "LLM 30점",
+    "Public 200장"
+  ],
+  "submission_status": "draft",
+  "submission_count": 0,
+  "last_submitted_at": null,
+  "locked_sha": null,
+  "body": "Public 200장, Private 300장. Private은 Public 상위 20팀만 채점.",
+  "last_notice_sha256": null,
+  "open_actions": []
+}

@@ -1,0 +1,23 @@
+{
+  "contest_id": "kiroween-2026",
+  "name": "Kiroween 2026",
+  "deadline": "2026-12-05T07:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "공개 GitHub 저장소, LICENSE",
+    ".kiro 폴더",
+    "동작 앱 URL",
+    "YouTube 영상 3분 이내",
+    "Kiro 활용 write-up"
+  ],
+  "judging_criteria": [],
+  "submission_status": "submitted",
+  "submission_count": 1,
+  "last_submitted_at": "2026-12-05T06:40:00+09:00",
+  "locked_sha": "9f2c1ab",
+  "body": "제출이 마감되었습니다. 제출 기간은 2026-12-05 07:00에 종료되었습니다.",
+  "last_notice_sha256": null,
+  "open_actions": []
+}

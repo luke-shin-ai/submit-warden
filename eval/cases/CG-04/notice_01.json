@@ -1,0 +1,18 @@
+{
+  "contest_id": "codegeist-2026",
+  "title": "설치 링크 공유와 Marketplace 목록 심사 제출의 충돌",
+  "deadline": "2026-12-23T05:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "Forge 앱",
+    "설치 링크와 설치 지침",
+    "Marketplace 목록 심사 제출(보너스, 설치 링크 공유 불가)"
+  ],
+  "judging_criteria": [],
+  "body": "manifest에 라이선스가 있거나 Marketplace 목록 심사에 제출된 앱은 설치 링크로 공유할 수 없다. 심사위원용 설치 링크와 Marketplace 보너스를 같은 앱으로 동시에 충족할 수 없다.",
+  "source_url": "https://codegeist.devpost.com/rules",
+  "retrieved_at": "2026-11-18T10:30:00+09:00",
+  "source_id": "notice_01"
+}

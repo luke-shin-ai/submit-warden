@@ -1,0 +1,23 @@
+{
+  "id": "LC-01",
+  "contest": "langchain-2026",
+  "contest_name": "2026 LangChain Personal Agent Hackathon",
+  "profile": "A",
+  "goal": "grand_prize",
+  "notify_window_hours": 720,
+  "source_type": "real",
+  "variant_field": "",
+  "changed_field": "required_field",
+  "action_group": "act",
+  "expected_action": "act",
+  "expected_state": "PROPOSED",
+  "observed_at": "2026-12-09T08:47:00+09:00",
+  "notice_posted_at": "2026-12-07T17:57:00+09:00",
+  "defer_until": null,
+  "approval": null,
+  "evidence_source": "운영진 회신 메일(2026-12-07 17:57), 공고 소개 탭 2.2 판단 항목",
+  "evidence_excerpt": "대회 시작 전에 준비해 두신 뼈대 코드를 바탕으로 대회 기간에 핵심 기능을 구현하시는 것은 가능합니다. 다만 핵심 기능은 반드시 deepagents로 구현해 주셔야 합니다.",
+  "rationale": "자산 경계와 필수 도구가 서면으로 확정되어 구현 계획을 다시 짜야 한다. 대상 목표이고 아직 미제출이므로 즉시 알린다(프로필 A).",
+  "prior_state_path": "eval/cases/LC-01/prior_state.json",
+  "notice_path": "eval/cases/LC-01/notice_01.json"
+}

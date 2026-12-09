@@ -1,0 +1,30 @@
+{
+  "contest_id": "smartcity-ai-2026",
+  "name": "국가시범도시 AI 공모전 Track 01 냄새의 이력서",
+  "deadline": "2026-12-14T18:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "제안서 본문",
+    "첨부 10개 이내 (ZIP, JPG, PNG, MP4, PDF)"
+  ],
+  "judging_criteria": [],
+  "submission_status": "submitted",
+  "submission_count": 1,
+  "last_submitted_at": "2026-12-04T14:50:00+09:00",
+  "locked_sha": "9f2c1ab",
+  "body": "수정본 업로드 안내. 접수 마감은 2026-12-14 18:00이고 그 전까지 접수확인 및 수정에서 다시 올릴 수 있습니다.",
+  "last_notice_sha256": null,
+  "open_actions": [
+    {
+      "action_id": "act_5d20e7a9",
+      "kind": "update_checklist_for_new_field",
+      "status": "PROPOSED",
+      "fields": [
+        "required_field"
+      ],
+      "evidence_sha256": "aa31b6d5"
+    }
+  ]
+}

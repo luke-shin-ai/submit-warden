@@ -1,0 +1,31 @@
+{
+  "contest_id": "langchain-2026",
+  "name": "2026 LangChain Personal Agent Hackathon",
+  "deadline": "2026-12-21T20:00:00+09:00",
+  "eligibility": [
+    "개인 또는 팀 참가 가능"
+  ],
+  "required_fields": [
+    "10쪽 설명서",
+    "3분 이내 영상",
+    "고정 커밋 또는 ZIP, README, 예제 데이터"
+  ],
+  "judging_criteria": [],
+  "submission_status": "draft",
+  "submission_count": 0,
+  "last_submitted_at": null,
+  "locked_sha": null,
+  "body": "제출물 2.4: 3분 이내 영상. 사용자와 문제, 정상 작동, 정정 장면, 결과를 담습니다.",
+  "last_notice_sha256": null,
+  "open_actions": [
+    {
+      "action_id": "act_3f9c2a1b",
+      "kind": "prepare_submission",
+      "status": "PROPOSED",
+      "fields": [
+        "required_field"
+      ],
+      "evidence_sha256": "7d1e4c90"
+    }
+  ]
+}
