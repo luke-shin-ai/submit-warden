@@ -22,6 +22,10 @@ class Prefs:
     suppress_after_submission: bool = True
     # Values that must never appear in an artifact, even if a notice contains them.
     redact_terms: list[str] = field(default_factory=list)
+    # The goal axis of the personalization: does the user chase a prize or
+    # only want to take part? A scoring change moves the first and not the
+    # second, so the same notice answers differently.
+    goal: str = "grand_prize"
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "Prefs":
@@ -30,6 +34,7 @@ class Prefs:
             immediate_on_eligibility=bool(data.get("immediate_on_eligibility", True)),
             suppress_after_submission=bool(data.get("suppress_after_submission", True)),
             redact_terms=list(data.get("redact_terms", [])),
+            goal=str(data.get("goal", "grand_prize")),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,6 +43,7 @@ class Prefs:
             "immediate_on_eligibility": self.immediate_on_eligibility,
             "suppress_after_submission": self.suppress_after_submission,
             "redact_terms": self.redact_terms,
+            "goal": self.goal,
         }
 
     @classmethod

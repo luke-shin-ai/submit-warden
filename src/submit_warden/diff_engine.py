@@ -22,7 +22,13 @@ def _eligibility_severity(line: str, kind: str) -> str:
     return "warn"
 
 
-def diff_notice(prior: PriorState, notice: Notice) -> list[Finding]:
+def diff_notice(prior: PriorState, notice: Notice, include_judging: bool = True) -> list[Finding]:
+    """Field by field difference between two snapshots.
+
+    `include_judging=False` reproduces the pre-contest comparison, which had
+    no judging criteria field at all. Only the baseline in `make eval` calls
+    it that way.
+    """
     findings: list[Finding] = []
 
     if prior.deadline != notice.deadline:
@@ -92,6 +98,32 @@ def diff_notice(prior: PriorState, notice: Notice) -> list[Finding]:
                 quote=name,
             )
         )
+
+    if include_judging:
+        before_criteria = set(prior.judging_criteria)
+        after_criteria = set(notice.judging_criteria)
+        for line in sorted(after_criteria - before_criteria):
+            findings.append(
+                Finding(
+                    field="judging_criteria",
+                    kind="added",
+                    before=None,
+                    after=line,
+                    severity="warn",
+                    quote=line,
+                )
+            )
+        for line in sorted(before_criteria - after_criteria):
+            findings.append(
+                Finding(
+                    field="judging_criteria",
+                    kind="removed",
+                    before=line,
+                    after=None,
+                    severity="warn",
+                    quote=line,
+                )
+            )
 
     if prior.body.strip() and prior.body.strip() != notice.body.strip():
         findings.append(

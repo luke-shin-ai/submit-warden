@@ -84,16 +84,29 @@ class _DummyModel(BaseChatModel):
         return self
 
 
-def test_agent_builds_with_reader_subagent_and_approval_gate(tmp_path: Path):
-    from submit_warden.agent import build_agent
+def test_agent_builds_with_the_three_reads_and_the_approval_gate(tmp_path: Path):
+    """The rebuilt wiring: reads, a judgement the agent records, gated writes."""
+    import sqlite3
+
+    from submit_warden.agent import build_agent, sqlite_checkpointer
+    from submit_warden.core import CoreSession
+    from submit_warden.tools import build_tools
 
     fixture_dir = FIXTURES / "01_deadline_moved"
     meta = json.loads((fixture_dir / "meta.json").read_text(encoding="utf-8"))
     prior = PriorState.from_dict(json.loads((fixture_dir / "prior_state.json").read_text(encoding="utf-8")))
-    session = Session.open(prior.contest_id, tmp_path / "state.sqlite", tmp_path,
-                           parse_iso(meta["steps"][0]["now"]), Prefs())
+    session = CoreSession.open(prior.contest_id, tmp_path / "state.sqlite", tmp_path,
+                               parse_iso(meta["steps"][0]["now"]), Prefs())
+    session.seed(prior)
 
-    agent = build_agent(session, model=_DummyModel())
+    names = [tool.name for tool in build_tools(session)]
+    assert names[:3] == ["read_notice", "read_prior_state", "read_submission_status"]
+    assert "decide_state" not in names
+
+    checkpointer = sqlite_checkpointer(tmp_path / "state.sqlite")
+    agent = build_agent(session, model=_DummyModel(), checkpointer=checkpointer)
     assert agent is not None
-    graph_repr = str(getattr(agent, "get_graph", lambda: "")())
-    assert "propose_action" in graph_repr or agent is not None
+    tables = {row[0] for row in checkpointer.conn.execute(
+        "SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+    assert {"checkpoints", "writes"} <= tables
+    assert {"actions", "contests"} <= tables, "one SQLite file holds both memories"

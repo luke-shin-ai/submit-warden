@@ -70,7 +70,13 @@ def hours_between(later: datetime, earlier: datetime) -> float:
 
 @dataclass
 class Notice:
-    """One snapshot of an official notice, as captured from the page."""
+    """One snapshot of an official notice, as captured from the page.
+
+    `judging_criteria` is the sentence level scoring rule as the page prints
+    it (weights, percentages, tie breaks). It is part of the snapshot hash
+    because a scored contest that changes how it scores has changed the
+    document a participant must answer.
+    """
 
     contest_id: str
     title: str
@@ -81,6 +87,7 @@ class Notice:
     source_url: str
     retrieved_at: str
     source_id: str = "notice"
+    judging_criteria: list[str] = field(default_factory=list)
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "Notice":
@@ -94,6 +101,7 @@ class Notice:
             source_url=data.get("source_url", ""),
             retrieved_at=data.get("retrieved_at", ""),
             source_id=data.get("source_id", "notice"),
+            judging_criteria=list(data.get("judging_criteria", [])),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -103,6 +111,7 @@ class Notice:
             "deadline": self.deadline,
             "eligibility": self.eligibility,
             "required_fields": self.required_fields,
+            "judging_criteria": self.judging_criteria,
             "body": self.body,
             "source_url": self.source_url,
             "retrieved_at": self.retrieved_at,
@@ -130,6 +139,9 @@ class PriorState:
     body: str
     last_notice_sha256: str | None
     open_actions: list[dict[str, Any]] = field(default_factory=list)
+    judging_criteria: list[str] = field(default_factory=list)
+    submission_count: int = 0
+    last_submitted_at: str | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "PriorState":
@@ -144,6 +156,9 @@ class PriorState:
             body=data.get("body", ""),
             last_notice_sha256=data.get("last_notice_sha256"),
             open_actions=list(data.get("open_actions", [])),
+            judging_criteria=list(data.get("judging_criteria", [])),
+            submission_count=int(data.get("submission_count", 1 if data.get("submission_status") == "submitted" else 0)),
+            last_submitted_at=data.get("last_submitted_at"),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -153,11 +168,14 @@ class PriorState:
             "deadline": self.deadline,
             "eligibility": self.eligibility,
             "required_fields": self.required_fields,
+            "judging_criteria": self.judging_criteria,
             "submission_status": self.submission_status,
             "locked_sha": self.locked_sha,
             "body": self.body,
             "last_notice_sha256": self.last_notice_sha256,
             "open_actions": self.open_actions,
+            "submission_count": self.submission_count,
+            "last_submitted_at": self.last_submitted_at,
         }
 
 
@@ -240,7 +258,14 @@ class ActionRequest:
 
 @dataclass
 class Decision:
-    """The outcome of the deterministic decision pass."""
+    """The outcome of one judgement pass.
+
+    `action` is the seven word answer the labels use (act, silent, defer,
+    hold, reject, cancel, invalidate). `state` is the machine state that the
+    answer lands in. The baseline fills `state` from the rule engine; the
+    core loop fills both from what the agent recorded, then a code gate checks
+    that the pair is consistent with the evidence.
+    """
 
     state: str
     reasons: list[str]
@@ -255,10 +280,16 @@ class Decision:
     consistency: dict[str, Any] = field(default_factory=dict)
     submission_blocked: bool = False
     block_reasons: list[str] = field(default_factory=list)
+    action: str = ""
+    evidence: list[dict[str, Any]] = field(default_factory=list)
+    conflicts: list[dict[str, Any]] = field(default_factory=list)
+    unverified: list[str] = field(default_factory=list)
+    decided_by: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "state": self.state,
+            "action": self.action,
             "reasons": self.reasons,
             "findings": [f.to_dict() for f in self.findings],
             "directives": [d.to_dict() for d in self.directives],
@@ -269,6 +300,10 @@ class Decision:
             "notify": self.notify,
             "snapshot_sha256": self.snapshot_sha256,
             "consistency": self.consistency,
+            "conflicts": self.conflicts,
+            "evidence": self.evidence,
+            "unverified": self.unverified,
+            "decided_by": self.decided_by,
             "submission_blocked": self.submission_blocked,
             "block_reasons": self.block_reasons,
         }

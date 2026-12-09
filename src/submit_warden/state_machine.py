@@ -1,4 +1,4 @@
-"""The approval invalidation state machine.
+"""The approval invalidation machine.
 
 One question decides every transition: does the new evidence invalidate an
 existing approval? Five states answer it.
@@ -12,8 +12,16 @@ existing approval? Five states answer it.
 Two more states record the answer after the human speaks: EXECUTED and
 REJECTED. They are outcomes, not part of the invalidation cycle.
 
-Everything in this module is pure Python. The model can read the decision
-and explain it, but it cannot change it.
+**Role after the 2026-12-10 rebuild.** `decide()` below is the pre-contest
+rule engine. It no longer sits on the agent's path: the main agent judges,
+and `judge.py` holds the rules it follows. `decide()` stays because
+`make eval` needs a frozen baseline to compare against, and because the
+offline fixture replay in `runner.py` still uses it.
+
+The invalidation rule itself did not move: `invalidate_open_actions()` is
+the same rule (an open approval whose ground changed is withdrawn before
+anything can run), now applied to the actions that SQLite holds, called
+from the Deep Agents flow in `core.py`.
 """
 
 from __future__ import annotations
@@ -323,3 +331,50 @@ def apply_approval(decision: Decision, approval: dict, now_iso: str, executed: b
         updated.append(action)
     decision.actions_created = updated
     return updated
+
+
+def invalidate_open_actions(
+    store,
+    contest_id: str,
+    changed_fields: list[str],
+    current_evidence: str,
+    now_iso: str,
+    reason: str = "정정 공지로 앞선 승인 요청의 근거가 바뀌었습니다.",
+) -> list[dict]:
+    """Rule 5 of this module, applied to whatever SQLite still holds open.
+
+    The pre-contest machine read open actions off `PriorState`. In the Deep
+    Agents flow the same actions are rows in `store`, and an approval may
+    have been given in an earlier process. So the rule reads them from the
+    database: any PROPOSED or APPROVED action whose fields overlap the fields
+    that just changed is withdrawn, and the event records both evidence
+    hashes so a reader can see what moved.
+    """
+    withdrawn: list[dict] = []
+    for action in store.open_actions(contest_id):
+        action_fields = action.get("fields") or []
+        overlaps = not action_fields or bool(set(action_fields) & set(changed_fields))
+        if not overlaps:
+            continue
+        store.update_action_status(action["action_id"], WITHDRAWN, reason, now_iso)
+        store.log_event(
+            now_iso,
+            contest_id,
+            "approval_invalidated",
+            {
+                "action_id": action["action_id"],
+                "bound_evidence_sha256": action.get("evidence_sha256", ""),
+                "current_evidence_sha256": current_evidence,
+                "changed_fields": changed_fields,
+                "reason": reason,
+                "wrote_anything": False,
+            },
+        )
+        withdrawn.append({
+            **action,
+            "status": WITHDRAWN,
+            "reason": reason,
+            "updated_at": now_iso,
+            "current_evidence_sha256": current_evidence,
+        })
+    return withdrawn

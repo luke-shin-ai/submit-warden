@@ -13,6 +13,9 @@ dependencies = [
     "deepagents==0.7.44",
     "langchain>=1.0",
     "langgraph>=1.0",
+    # The approval thread lives in the same SQLite file as the action rows,
+    # so an approval raised before a restart can be withdrawn after one.
+    "langgraph-checkpoint-sqlite>=3.0",
 ]
 
 [project.optional-dependencies]

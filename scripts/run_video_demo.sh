@@ -117,7 +117,7 @@ else
   check "실제 공고 한 건에서 세 읽기가 같은 마감, 승인 뒤 EXECUTED" 1
 fi
 
-scene "장면 5  1:27  무료 모델이 읽고, 코드가 멈춥니다"
+scene "장면 5  1:27  무료 모델이 읽고, 판단이 멈춥니다 (대회 전 배선 기록)"
 cmd "cat runs/llm/08_deadline_conflict/agent-record.json"
 if python3 - runs/llm/08_deadline_conflict/agent-record.json <<'PY'
 import json
@@ -146,10 +146,10 @@ scene "장면 6  1:45  1분 재현, 0원"
 cmd "python3 -m pytest"
 python3 -m pytest >"$WORK/pytest.log" 2>&1 || true
 tail -2 "$WORK/pytest.log"
-if grep -q '59 passed' "$WORK/pytest.log"; then
-  check "테스트 59건 통과" 0
+if grep -Eq '[0-9]+ passed' "$WORK/pytest.log" && ! grep -q 'failed' "$WORK/pytest.log"; then
+  check "테스트 전건 통과" 0
 else
-  check "테스트 59건 통과" 1
+  check "테스트 전건 통과" 1
 fi
 
 if python3 - README.md docs/DEMO-SCRIPT.md <<'PY'
