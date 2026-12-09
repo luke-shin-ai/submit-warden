@@ -41,9 +41,16 @@ class Attachment:
     name: str
     path: str
     url: str
+    # The link the download button actually uses. `path` comes from the
+    # fileLoad() argument and answers 404 on the live site; fileDown.do is the
+    # endpoint that serves the bytes, and its title attribute carries the name.
+    download_url: str = ""
 
     def to_dict(self) -> dict:
-        return {"name": self.name, "path": self.path, "url": self.url}
+        data = {"name": self.name, "path": self.path, "url": self.url}
+        if self.download_url:
+            data["download_url"] = self.download_url
+        return data
 
 
 @dataclass
@@ -266,6 +273,21 @@ def parse_bizinfo(html: str, url: str = "") -> BizinfoNotice:
             attachment = _attachment(onclick)
             if attachment and all(item.url != attachment.url for item in notice.attachments):
                 notice.attachments.append(attachment)
+
+        # The download buttons sit outside `view_cont`, so this scan covers the
+        # whole document rather than the body block.
+        downloads = {}
+        for anchor in find_nodes(root, tag="a"):
+            href = anchor.attrs.get("href") or ""
+            if "fileDown.do" not in href:
+                continue
+            title = anchor.attrs.get("title") or ""
+            name = title.replace("첨부파일", "", 1).replace("다운로드", "").strip()
+            if name:
+                downloads[name] = urljoin(BIZINFO_ORIGIN, href)
+        for attachment in notice.attachments:
+            if not attachment.download_url:
+                attachment.download_url = downloads.get(attachment.name, "")
 
     dates = _dates(notice.period_text)
     if dates:

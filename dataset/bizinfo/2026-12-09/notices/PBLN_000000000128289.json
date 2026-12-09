@@ -1,0 +1,58 @@
+{
+ "board": {
+  "no": "1110",
+  "field": "금융",
+  "title": "[서울] 광진구 식품진흥기금 융자계획 공고",
+  "period": "예산 소진시까지",
+  "ministry": "서울특별시",
+  "agency": "기초자치단체",
+  "posted": "2026-12-08",
+  "views": "1699",
+  "pblancId": "PBLN_000000000128289",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128289"
+ },
+ "notice": {
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128289",
+  "title": "[서울] 광진구 식품진흥기금 융자계획 공고",
+  "category": "금융",
+  "posted_at": "2026.12.08",
+  "publisher": "서울특별시",
+  "agency": "기초자치단체",
+  "period_text": "예산 소진시까지",
+  "period_start": "",
+  "period_end": "",
+  "deadline": "",
+  "deadline_note": "신청기간이 날짜로 닫히지 않습니다: 예산 소진시까지",
+  "summary": "2026년도 서울특별시 광진구 식품진흥기금 융자지원 계획을 다음과 같이 공고합니다.\n☞ 광진구에서 1년이상 식품관련 영업을 운영 중인 자\n☞ 위생수준 향상을 목적으로 하는 영업장의 수리, 개ㆍ보수 등 시설개선자금 지원\n- 시설개선자금(융자 한도 1~2억), 화장실 시설개선자금(융자 한도 2천만원) 지원\n※ 자세한 지원내용 공고문 참조",
+  "guidance": [
+   "광진구에서 1년이상 식품관련 영업을 운영 중인 자",
+   "위생수준 향상을 목적으로 하는 영업장의 수리, 개ㆍ보수 등 시설개선자금 지원"
+  ],
+  "support": [
+   "위생수준 향상을 목적으로 하는 영업장의 수리, 개ㆍ보수 등 시설개선자금 지원"
+  ],
+  "apply_method": "방문 접수 - 접수처 : 광진구보건소 보건위생과",
+  "apply_site": "",
+  "inquiry": "광진구보건소 보건위생과 식품행정팀 02-450-1878",
+  "eligibility": [
+   "광진구에서 1년이상 식품관련 영업을 운영 중인 자"
+  ],
+  "documents": [],
+  "attachments": [
+   {
+    "name": "2026 식품진흥기금 융자지원 계획 공고문 및 신청양식.hwpx",
+    "path": "/webapp/upload/bizinfo/file/2026/12/202612080944420015.hwpx",
+    "url": "https://www.bizinfo.go.kr/webapp/upload/bizinfo/file/2026/12/202612080944420015.hwpx",
+    "download_url": "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000781831&fileSn=1&downloadToken=eyJhbGciOiJIUzI1NiJ9.eyJwdXJwb3NlIjoiZmlsZV9kb3dubG9hZCIsImlhdCI6MTc5Njc3MzkwNiwiYXRjaEZpbGVJZCI6IkZJTEVfMDAwMDAwMDAwNzgxODMxIiwiZmlsZVNuIjoiMSJ9.aoT31H0wzZHEYYk_JqPNm3lwlVxU__tjtjSCHQExAwU"
+   }
+  ],
+  "fields": {
+   "소관부처·지자체": "서울특별시",
+   "사업수행기관": "기초자치단체",
+   "신청기간": "예산 소진시까지",
+   "사업개요": "2026년도 서울특별시 광진구 식품진흥기금 융자지원 계획을 다음과 같이 공고합니다.\n☞ 광진구에서 1년이상 식품관련 영업을 운영 중인 자\n☞ 위생수준 향상을 목적으로 하는 영업장의 수리, 개ㆍ보수 등 시설개선자금 지원\n- 시설개선자금(융자 한도 1~2억), 화장실 시설개선자금(융자 한도 2천만원) 지원\n※ 자세한 지원내용 공고문 참조",
+   "사업신청방법": "방문 접수\n- 접수처 : 광진구보건소 보건위생과",
+   "문의처": "광진구보건소 보건위생과 식품행정팀 02-450-1878"
+  }
+ }
+}

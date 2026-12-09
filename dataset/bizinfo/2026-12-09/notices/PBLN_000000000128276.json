@@ -1,0 +1,58 @@
+{
+ "board": {
+  "no": "1098",
+  "field": "경영",
+  "title": "[경북] 예천군 2027년 농작업 안전보건관리 컨설팅 참여농가 모집 공고",
+  "period": "상시 접수",
+  "ministry": "경상북도",
+  "agency": "기초자치단체",
+  "posted": "2026-12-07",
+  "views": "3035",
+  "pblancId": "PBLN_000000000128276",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128276"
+ },
+ "notice": {
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128276",
+  "title": "[경북] 예천군 2027년 농작업 안전보건관리 컨설팅 참여농가 모집 공고",
+  "category": "경영",
+  "posted_at": "2026.12.07",
+  "publisher": "경상북도",
+  "agency": "기초자치단체",
+  "period_text": "상시 접수",
+  "period_start": "",
+  "period_end": "",
+  "deadline": "",
+  "deadline_note": "신청기간이 날짜로 닫히지 않습니다: 상시 접수",
+  "summary": "「2027년 농작업 안전재해예방 지원체계 구축사업」을 기반으로 농작업으로 인한 안전재해를 예방하기 위하여 ‘농작업안전관리자’가 농장을 직접 방문하여 ‘농작업 안전보건관리 컨설팅’을 지원합니다.\n☞ 농업경영주\n※ 농작업을 위해 다수의 근로자를 고용하거나, 다수의 종사자(내ㆍ외국인, 가족 등)가 있는 농업경영주\n☞ 농작업 안전관리자가 농가 현장을 직접 방문하여 농작업 위험성평가를 통해 맞춤형 안전보건관리 컨설팅 지원",
+  "guidance": [
+   "농업경영주",
+   "농작업 안전관리자가 농가 현장을 직접 방문하여 농작업 위험성평가를 통해 맞춤형 안전보건관리 컨설팅 지원"
+  ],
+  "support": [
+   "농작업 안전관리자가 농가 현장을 직접 방문하여 농작업 위험성평가를 통해 맞춤형 안전보건관리 컨설팅 지원"
+  ],
+  "apply_method": "방문 또는 이메일, 전화 접수 - 접수처 : 예천읍 충효로 433, 예천군농업기술센터 농촌자원팀 - 이메일 : mhlim630@korea.kr - 전화 : 예천군농업기술센터 농촌자원팀 054-650-8121",
+  "apply_site": "",
+  "inquiry": "예천군농업기술센터 농촌자원팀 054-650-8121",
+  "eligibility": [
+   "농업경영주"
+  ],
+  "documents": [],
+  "attachments": [
+   {
+    "name": "2027년 농작업 안전보건 관리 컨설팅 참여농가 신청 안내.hwpx",
+    "path": "/webapp/upload/bizinfo/file/2026/12/202612071002420626.hwpx",
+    "url": "https://www.bizinfo.go.kr/webapp/upload/bizinfo/file/2026/12/202612071002420626.hwpx",
+    "download_url": "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000781765&fileSn=0&downloadToken=eyJhbGciOiJIUzI1NiJ9.eyJwdXJwb3NlIjoiZmlsZV9kb3dubG9hZCIsImlhdCI6MTc5Njc3MzkzNiwiYXRjaEZpbGVJZCI6IkZJTEVfMDAwMDAwMDAwNzgxNzY1IiwiZmlsZVNuIjoiMCJ9.OoYCzWvOhbtI2RPpDA-U7N7waUot3Lil7Z6lb2atrxw"
+   }
+  ],
+  "fields": {
+   "소관부처·지자체": "경상북도",
+   "사업수행기관": "기초자치단체",
+   "신청기간": "상시 접수",
+   "사업개요": "「2027년 농작업 안전재해예방 지원체계 구축사업」을 기반으로 농작업으로 인한 안전재해를 예방하기 위하여 ‘농작업안전관리자’가 농장을 직접 방문하여 ‘농작업 안전보건관리 컨설팅’을 지원합니다.\n☞ 농업경영주\n※ 농작업을 위해 다수의 근로자를 고용하거나, 다수의 종사자(내ㆍ외국인, 가족 등)가 있는 농업경영주\n☞ 농작업 안전관리자가 농가 현장을 직접 방문하여 농작업 위험성평가를 통해 맞춤형 안전보건관리 컨설팅 지원",
+   "사업신청방법": "방문 또는 이메일, 전화 접수\n- 접수처 : 예천읍 충효로 433, 예천군농업기술센터 농촌자원팀\n- 이메일 : mhlim630@korea.kr\n- 전화 : 예천군농업기술센터 농촌자원팀 054-650-8121",
+   "문의처": "예천군농업기술센터 농촌자원팀 054-650-8121"
+  }
+ }
+}

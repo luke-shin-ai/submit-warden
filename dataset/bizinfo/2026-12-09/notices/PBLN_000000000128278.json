@@ -1,0 +1,58 @@
+{
+ "board": {
+  "no": "1100",
+  "field": "경영",
+  "title": "[제주] 2027년 유기질비료 지원사업 추가 신청 연장 공고",
+  "period": "2026-11-10 ~ 2026-12-11",
+  "ministry": "제주특별자치도",
+  "agency": "기초자치단체",
+  "posted": "2026-12-07",
+  "views": "3048",
+  "pblancId": "PBLN_000000000128278",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128278"
+ },
+ "notice": {
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128278",
+  "title": "[제주] 2027년 유기질비료 지원사업 추가 신청 연장 공고",
+  "category": "경영",
+  "posted_at": "2026.12.07",
+  "publisher": "제주특별자치도",
+  "agency": "기초자치단체",
+  "period_text": "2026.11.10 ~ 2026.12.11",
+  "period_start": "2026-11-10",
+  "period_end": "2026-12-11",
+  "deadline": "2026-12-11T23:59:59+09:00",
+  "deadline_note": "공고문에 시각 표기가 없어 마감일 23:59:59로 두었습니다.",
+  "summary": "2027년 유기질비료 지원사업에 대하여 다음과 같이 공고하오니, 지원을 희망하는 농업인 및 농업법인에서는 기한 내 신청하시기 바랍니다.\n☞「농어업경영체 육성 및 지원에 관한 법률」 제2조제3호에 따른 농업경영체(농업인ㆍ농업법인)\n☞ 농산물 생산에 사용하는 부산물비료(유기질비료, 부숙유기질비료) 구입비 일부 지원\n- 유기질비료(3종) : 혼합유박ㆍ혼합유기질ㆍ유기복합비료\n- 부숙유기질비료(2종) : 가축분퇴비ㆍ퇴비",
+  "guidance": [
+   "「농어업경영체 육성 및 지원에 관한 법률」 제2조제3호에 따른 농업경영체(농업인ㆍ농업법인)",
+   "농산물 생산에 사용하는 부산물비료(유기질비료, 부숙유기질비료) 구입비 일부 지원"
+  ],
+  "support": [
+   "「농어업경영체 육성 및 지원에 관한 법률」 제2조제3호에 따른 농업경영체(농업인ㆍ농업법인)",
+   "농산물 생산에 사용하는 부산물비료(유기질비료, 부숙유기질비료) 구입비 일부 지원"
+  ],
+  "apply_method": "방문 또는 온라인 접수 - 접수처 : 농지 소재지 읍ㆍ면ㆍ동사무소 - 온라인 : 농업e지",
+  "apply_site": "온라인신청 바로가기",
+  "inquiry": "농지 소재지 읍ㆍ면ㆍ동사무소 산업팀 / 제주시청 산업팀 0664-728-8176",
+  "eligibility": [],
+  "documents": [],
+  "attachments": [
+   {
+    "name": "2027년 유기질비료 지원사업 추가 신청접수 기간연장 알림.pdf",
+    "path": "/webapp/upload/bizinfo/file/2026/12/202612071027020597.pdf",
+    "url": "https://www.bizinfo.go.kr/webapp/upload/bizinfo/file/2026/12/202612071027020597.pdf",
+    "download_url": "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000781774&fileSn=1&downloadToken=eyJhbGciOiJIUzI1NiJ9.eyJwdXJwb3NlIjoiZmlsZV9kb3dubG9hZCIsImlhdCI6MTc5Njc3MzkzMSwiYXRjaEZpbGVJZCI6IkZJTEVfMDAwMDAwMDAwNzgxNzc0IiwiZmlsZVNuIjoiMSJ9.N16ANV1lao8yqwNEL7VeLFrTLcHF09DurmRyX2M3dMs"
+   }
+  ],
+  "fields": {
+   "소관부처·지자체": "제주특별자치도",
+   "사업수행기관": "기초자치단체",
+   "신청기간": "2026.11.10 ~\n2026.12.11",
+   "사업개요": "2027년 유기질비료 지원사업에 대하여 다음과 같이 공고하오니, 지원을 희망하는 농업인 및 농업법인에서는 기한 내 신청하시기 바랍니다.\n☞「농어업경영체 육성 및 지원에 관한 법률」 제2조제3호에 따른 농업경영체(농업인ㆍ농업법인)\n☞ 농산물 생산에 사용하는 부산물비료(유기질비료, 부숙유기질비료) 구입비 일부 지원\n- 유기질비료(3종) : 혼합유박ㆍ혼합유기질ㆍ유기복합비료\n- 부숙유기질비료(2종) : 가축분퇴비ㆍ퇴비",
+   "사업신청방법": "방문 또는 온라인 접수\n- 접수처 : 농지 소재지 읍ㆍ면ㆍ동사무소\n- 온라인 : 농업e지",
+   "사업신청사이트": "온라인신청 바로가기",
+   "문의처": "농지 소재지 읍ㆍ면ㆍ동사무소 산업팀 / 제주시청 산업팀 0664-728-8176"
+  }
+ }
+}

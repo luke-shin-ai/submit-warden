@@ -185,3 +185,31 @@ def test_content_excerpt_drops_the_site_chrome_and_still_parses():
     notice = parse_bizinfo(excerpt)
     assert notice.title.startswith("[전북]")
     assert notice.deadline == "2026-11-20T23:59:59+09:00"
+
+
+def test_download_button_gives_the_endpoint_that_serves_the_file():
+    """`fileLoad()` arguments 404 on the live site; the download button works.
+
+    The excerpt below keeps both links in the shape the page uses: the fileLoad
+    call inside the attachment list and the `/cmm/fms/fileDown.do` anchor whose
+    title names the file.
+    """
+    html = """
+    <html><body>
+      <h2 class="title">다운로드 링크 모양 확인용 공고</h2>
+      <div class="view_cont"><ul>
+        <li><span class="s_title">신청기간</span><div class="txt">2026.12.08 ~ 2026.12.18</div></li>
+        <li><span class="s_title">사업개요</span><div class="txt"><p>확인용입니다.</p></div></li>
+      </ul>
+      <a href="#none" onclick="fileLoad('/webapp/upload/bizinfo/file/2026/12/' + '/' + '202612081324500449.hwpx', '공고문.hwpx')">공고문.hwpx</a>
+      <a href="/cmm/fms/fileDown.do?atchFileId=FILE_000000000781876&amp;fileSn=0&amp;downloadToken=abc"
+         target="_blank" title="첨부파일 공고문.hwpx 다운로드">다운로드</a>
+      </div>
+    </body></html>
+    """
+    notice = parse_bizinfo(html, url="https://www.bizinfo.go.kr/x")
+    assert len(notice.attachments) == 1
+    attachment = notice.attachments[0]
+    assert attachment.url.endswith("202612081324500449.hwpx")
+    assert attachment.download_url.startswith("https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_")
+    assert "downloadToken=abc" in attachment.download_url

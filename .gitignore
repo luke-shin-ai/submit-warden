@@ -24,3 +24,9 @@ runs/llm/**/*.sqlite
 
 # Build artifacts
 *.egg-info/
+
+# The bizinfo corpus keeps the notice HTML, the parsed JSON and the extracted
+# text. The attachment binaries (10MB for 30 files) stay in the working copy;
+# each notice JSON records the fileDown link that serves them.
+dataset/**/attachments/*.pdf
+dataset/**/attachments/*.hwpx

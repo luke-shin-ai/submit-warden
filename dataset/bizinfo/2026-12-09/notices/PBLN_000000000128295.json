@@ -1,0 +1,59 @@
+{
+ "board": {
+  "no": "1116",
+  "field": "내수",
+  "title": "2026년 소상공인 온라인쇼핑몰 판매지원 참여기업 추가 모집 공고",
+  "period": "2026-12-04 ~ 2026-12-18",
+  "ministry": "중소벤처기업부",
+  "agency": "한국중소벤처기업유통원",
+  "posted": "2026-12-08",
+  "views": "5692",
+  "pblancId": "PBLN_000000000128295",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128295"
+ },
+ "notice": {
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128295",
+  "title": "2026년 소상공인 온라인쇼핑몰 판매지원 참여기업 추가 모집 공고",
+  "category": "내수",
+  "posted_at": "2026.12.08",
+  "publisher": "중소벤처기업부",
+  "agency": "한국중소벤처기업유통원",
+  "period_text": "2026.12.04 ~ 2026.12.18",
+  "period_start": "2026-12-04",
+  "period_end": "2026-12-18",
+  "deadline": "2026-12-18T23:59:59+09:00",
+  "deadline_note": "공고문에 시각 표기가 없어 마감일 23:59:59로 두었습니다.",
+  "summary": "소상공인의 온라인시장 진출 및 판로 지원을 위한「2026년 소상공인 온라인쇼핑몰 판매지원사업」 참여기업 추가 모집을 다음과 같이 공고하오니, 많은 참여를 바랍니다.\n☞「소상공인기본법」 제2조에 따른 소상공인\n☞ 온라인쇼핑몰 판매 지원\n- (단독딜 지원) 소상공인-온라인쇼핑몰 간 1대1 매칭 후, 쇼핑몰 내 단독딜 구좌에 소상공인 제품 노출 지원",
+  "guidance": [
+   "「소상공인기본법」 제2조에 따른 소상공인",
+   "온라인쇼핑몰 판매 지원"
+  ],
+  "support": [
+   "온라인쇼핑몰 판매 지원"
+  ],
+  "apply_method": "온라인 접수 (판판대로)",
+  "apply_site": "온라인신청 바로가기",
+  "inquiry": "온판상담소 1899-0309",
+  "eligibility": [
+   "「소상공인기본법」 제2조에 따른 소상공인"
+  ],
+  "documents": [],
+  "attachments": [
+   {
+    "name": "「2026년 소상공인 온라인쇼핑몰 판매지원사업」참여기업 추가 모집공고(최종).pdf",
+    "path": "/webapp/upload/bizinfo/file/2026/12/202612081028000425.pdf",
+    "url": "https://www.bizinfo.go.kr/webapp/upload/bizinfo/file/2026/12/202612081028000425.pdf",
+    "download_url": "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000781846&fileSn=1&downloadToken=eyJhbGciOiJIUzI1NiJ9.eyJwdXJwb3NlIjoiZmlsZV9kb3dubG9hZCIsImlhdCI6MTc5Njc3Mzg5MSwiYXRjaEZpbGVJZCI6IkZJTEVfMDAwMDAwMDAwNzgxODQ2IiwiZmlsZVNuIjoiMSJ9.g3ajtWYqEcuBCgbnfqcDwnpNZ7NLUum42JN9N-EqQVg"
+   }
+  ],
+  "fields": {
+   "소관부처·지자체": "중소벤처기업부",
+   "사업수행기관": "한국중소벤처기업유통원",
+   "신청기간": "2026.12.04 ~\n2026.12.18",
+   "사업개요": "소상공인의 온라인시장 진출 및 판로 지원을 위한「2026년 소상공인 온라인쇼핑몰 판매지원사업」 참여기업 추가 모집을 다음과 같이 공고하오니, 많은 참여를 바랍니다.\n☞「소상공인기본법」 제2조에 따른 소상공인\n☞ 온라인쇼핑몰 판매 지원\n- (단독딜 지원) 소상공인-온라인쇼핑몰 간 1대1 매칭 후, 쇼핑몰 내 단독딜 구좌에 소상공인 제품 노출 지원",
+   "사업신청방법": "온라인 접수 (판판대로)",
+   "사업신청사이트": "온라인신청 바로가기",
+   "문의처": "온판상담소 1899-0309"
+  }
+ }
+}

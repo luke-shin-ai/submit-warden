@@ -1,0 +1,58 @@
+{
+ "board": {
+  "no": "1095",
+  "field": "경영",
+  "title": "[전남광주] 광산구 2026년 임차 소상공인 카드수수료 지원사업 공고",
+  "period": "2026-03-03 ~ 2026-12-31",
+  "ministry": "전남광주통합특별시",
+  "agency": "기초자치단체",
+  "posted": "2026-12-04",
+  "views": "10638",
+  "pblancId": "PBLN_000000000128272",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128272"
+ },
+ "notice": {
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128272",
+  "title": "[전남광주] 광산구 2026년 임차 소상공인 카드수수료 지원사업 공고",
+  "category": "경영",
+  "posted_at": "2026.12.04",
+  "publisher": "전남광주통합특별시",
+  "agency": "기초자치단체",
+  "period_text": "2026.03.03 ~ 2026.12.31",
+  "period_start": "2026-03-03",
+  "period_end": "2026-12-31",
+  "deadline": "2026-12-31T23:59:59+09:00",
+  "deadline_note": "공고문에 시각 표기가 없어 마감일 23:59:59로 두었습니다.",
+  "summary": "소상공인 기본법 제3조 및 광산구 소상공인 지원 등에 관한 조례 제4조에 의거하여 광산구 소상공인의 경영비용 부담 완화를 위한 「광산구 임차 소상공인 카드수수료 지원사업」을 다음과 같이 통합 공고합니다.\n☞ 2025년 연매출액(부가세 포함) 2억원 이하 광산구 임차 소상공인\n☞ 2025년도 카드매출액의 0.4% 지원(최대 30만원)",
+  "guidance": [
+   "2025년 연매출액(부가세 포함) 2억원 이하 광산구 임차 소상공인",
+   "2025년도 카드매출액의 0.4% 지원(최대 30만원)"
+  ],
+  "support": [
+   "2025년도 카드매출액의 0.4% 지원(최대 30만원)"
+  ],
+  "apply_method": "이메일 및 방문접수 - 접수처 : 광산구 광산로29번길 15 광산구청 3층 시민경제과 - 이메일 : simin1@korea.kr",
+  "apply_site": "",
+  "inquiry": "광산구 시민경제과 소상공인지원팀 062-960-4882",
+  "eligibility": [
+   "2025년 연매출액(부가세 포함) 2억원 이하 광산구 임차 소상공인"
+  ],
+  "documents": [],
+  "attachments": [
+   {
+    "name": "공고문.hwpx",
+    "path": "/webapp/upload/bizinfo/file/2026/12/202612041411050272.hwpx",
+    "url": "https://www.bizinfo.go.kr/webapp/upload/bizinfo/file/2026/12/202612041411050272.hwpx",
+    "download_url": "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000781721&fileSn=0&downloadToken=eyJhbGciOiJIUzI1NiJ9.eyJwdXJwb3NlIjoiZmlsZV9kb3dubG9hZCIsImlhdCI6MTc5Njc3Mzk0MywiYXRjaEZpbGVJZCI6IkZJTEVfMDAwMDAwMDAwNzgxNzIxIiwiZmlsZVNuIjoiMCJ9.ZxTx1bI066-p0qXR29bteYSK7cIakiwHFNzykD0Xbhw"
+   }
+  ],
+  "fields": {
+   "소관부처·지자체": "전남광주통합특별시",
+   "사업수행기관": "기초자치단체",
+   "신청기간": "2026.03.03 ~\n2026.12.31",
+   "사업개요": "소상공인 기본법 제3조 및 광산구 소상공인 지원 등에 관한 조례 제4조에 의거하여 광산구 소상공인의 경영비용 부담 완화를 위한 「광산구 임차 소상공인 카드수수료 지원사업」을 다음과 같이 통합 공고합니다.\n☞ 2025년 연매출액(부가세 포함) 2억원 이하 광산구 임차 소상공인\n☞ 2025년도 카드매출액의 0.4% 지원(최대 30만원)",
+   "사업신청방법": "이메일 및 방문접수\n- 접수처 : 광산구 광산로29번길 15 광산구청 3층 시민경제과\n- 이메일 : simin1@korea.kr",
+   "문의처": "광산구 시민경제과 소상공인지원팀 062-960-4882"
+  }
+ }
+}

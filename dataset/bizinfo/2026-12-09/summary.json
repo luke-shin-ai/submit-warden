@@ -1,0 +1,11 @@
+{
+ "collected_at": "2026-12-09T08:57:41+0900",
+ "requested": 30,
+ "board_rows": 30,
+ "parsed": 30,
+ "parse_failed": [],
+ "with_deadline": 24,
+ "without_documents": 30,
+ "without_attachments": 0,
+ "with_exclusion_words": 1
+}

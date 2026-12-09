@@ -1,0 +1,58 @@
+{
+ "board": {
+  "no": "1112",
+  "field": "창업",
+  "title": "[서울] 노원구 청년가게 2호점 및 16호점 카페 청년창업자 모집 공고",
+  "period": "2026-11-27 ~ 2026-12-11",
+  "ministry": "서울특별시",
+  "agency": "기초자치단체",
+  "posted": "2026-12-08",
+  "views": "1873",
+  "pblancId": "PBLN_000000000128291",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128291"
+ },
+ "notice": {
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128291",
+  "title": "[서울] 노원구 청년가게 2호점 및 16호점 카페 청년창업자 모집 공고",
+  "category": "창업",
+  "posted_at": "2026.12.08",
+  "publisher": "서울특별시",
+  "agency": "기초자치단체",
+  "period_text": "2026.11.27 ~ 2026.12.11",
+  "period_start": "2026-11-27",
+  "period_end": "2026-12-11",
+  "deadline": "2026-12-11T23:59:59+09:00",
+  "deadline_note": "공고문에 시각 표기가 없어 마감일 23:59:59로 두었습니다.",
+  "summary": "노원구는 청년들의 창업 도전을 장려하고 청년일자리 창출을 위하여 노원 청년가게 2호점 및 16호점에서 창업할 청년을 다음과 같이 모집하오니 역량있는 청년들의 많은참여 바랍니다.\n☞ 공고일 현재 19세 ~ 39세 청년\n- 선정자가 계약기간 동안 청년가게에 상근하여 전담운영(주5일 이상, 1일 8시간 이상 상근 근무)\n- 운영계약 체결 후 6개월 이내에 노원구로 주소지 이전(팀 구성원 전원에 해당)\n※ 자세한 신청자격 공고문 참조\n☞ 청년가게 2호점(신규 개점), 16호점 입점 지원\n- 커피머신, 그라인더, 쇼케이스, 냉장ㆍ냉동고, 제빙기, 오븐 등 설치된 카페장비 지원\n- 시설 사용료 50% 감면\n- 기본형 간판 설치 50% 지원",
+  "guidance": [
+   "공고일 현재 19세 ~ 39세 청년",
+   "청년가게 2호점(신규 개점), 16호점 입점 지원"
+  ],
+  "support": [
+   "청년가게 2호점(신규 개점), 16호점 입점 지원"
+  ],
+  "apply_method": "이메일 접수 (dapone@nowon.go.kr) ※ 이메일 제목은 \"청년가게_성명\"으로 발송 (예 : 청년가게_김노원)",
+  "apply_site": "",
+  "inquiry": "노원구 청년정책과 청년일자리팀 02-2116-7112",
+  "eligibility": [
+   "공고일 현재 19세 ~ 39세 청년"
+  ],
+  "documents": [],
+  "attachments": [
+   {
+    "name": "공고문(직인).pdf",
+    "path": "/webapp/upload/bizinfo/file/2026/12/202612081003070230.pdf",
+    "url": "https://www.bizinfo.go.kr/webapp/upload/bizinfo/file/2026/12/202612081003070230.pdf",
+    "download_url": "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000781836&fileSn=0&downloadToken=eyJhbGciOiJIUzI1NiJ9.eyJwdXJwb3NlIjoiZmlsZV9kb3dubG9hZCIsImlhdCI6MTc5Njc3MzkwMSwiYXRjaEZpbGVJZCI6IkZJTEVfMDAwMDAwMDAwNzgxODM2IiwiZmlsZVNuIjoiMCJ9.jiZIkWT03-LzO3zOdM6NbN1MhHu0XUr9zgUp3_ct3w4"
+   }
+  ],
+  "fields": {
+   "소관부처·지자체": "서울특별시",
+   "사업수행기관": "기초자치단체",
+   "신청기간": "2026.11.27 ~\n2026.12.11",
+   "사업개요": "노원구는 청년들의 창업 도전을 장려하고 청년일자리 창출을 위하여 노원 청년가게 2호점 및 16호점에서 창업할 청년을 다음과 같이 모집하오니 역량있는 청년들의 많은참여 바랍니다.\n☞ 공고일 현재 19세 ~ 39세 청년\n- 선정자가 계약기간 동안 청년가게에 상근하여 전담운영(주5일 이상, 1일 8시간 이상 상근 근무)\n- 운영계약 체결 후 6개월 이내에 노원구로 주소지 이전(팀 구성원 전원에 해당)\n※ 자세한 신청자격 공고문 참조\n☞ 청년가게 2호점(신규 개점), 16호점 입점 지원\n- 커피머신, 그라인더, 쇼케이스, 냉장ㆍ냉동고, 제빙기, 오븐 등 설치된 카페장비 지원\n- 시설 사용료 50% 감면\n- 기본형 간판 설치 50% 지원",
+   "사업신청방법": "이메일 접수 (dapone@nowon.go.kr)\n※ 이메일 제목은 \"청년가게_성명\"으로 발송 (예 : 청년가게_김노원)",
+   "문의처": "노원구 청년정책과 청년일자리팀 02-2116-7112"
+  }
+ }
+}

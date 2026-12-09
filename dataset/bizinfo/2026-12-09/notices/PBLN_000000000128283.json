@@ -1,0 +1,58 @@
+{
+ "board": {
+  "no": "1104",
+  "field": "인력",
+  "title": "2027년 광운대학교 일반대학원 AI미디어솔루션학과 봄학기 석사과정 신입생 추가 모집 공고",
+  "period": "2026-12-07 ~ 2026-12-11",
+  "ministry": "중소벤처기업부",
+  "agency": "중소벤처기업진흥공단",
+  "posted": "2026-12-07",
+  "views": "4122",
+  "pblancId": "PBLN_000000000128283",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128283"
+ },
+ "notice": {
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128283",
+  "title": "2027년 광운대학교 일반대학원 AI미디어솔루션학과 봄학기 석사과정 신입생 추가 모집 공고",
+  "category": "인력",
+  "posted_at": "2026.12.07",
+  "publisher": "중소벤처기업부",
+  "agency": "중소벤처기업진흥공단",
+  "period_text": "2026.12.07 ~ 2026.12.11",
+  "period_start": "2026-12-07",
+  "period_end": "2026-12-11",
+  "deadline": "2026-12-11T23:59:59+09:00",
+  "deadline_note": "공고문에 시각 표기가 없어 마감일 23:59:59로 두었습니다.",
+  "summary": "광운대학교에서는 이공계 중심 코딩 교육에서 벗어나, 인문사회계열 미디어 재직자가 생성형 AI를 곧바로 실무에 적용하도록 설계된 목적 지향형 석사과정입니다.\n☞ 중소기업 또는 중견기업 및 재직자 등\n※ 자세한 지원대상 내용 공고문 참조\n☞ 중소기업 재직자형, 중견기업(매출 3천억 미만), 중견기업(매출 3천역 이상), 중소기업 동시채용형 지원\n※ 자세한 지원제도 공고문 참조",
+  "guidance": [
+   "중소기업 또는 중견기업 및 재직자 등",
+   "중소기업 재직자형, 중견기업(매출 3천억 미만), 중견기업(매출 3천역 이상), 중소기업 동시채용형 지원"
+  ],
+  "support": [
+   "중소기업 재직자형, 중견기업(매출 3천억 미만), 중견기업(매출 3천역 이상), 중소기업 동시채용형 지원"
+  ],
+  "apply_method": "방문 또는 우편 접수 - 접수처 : (01897) 서울 노원구 광운로 20, 광운대학교 화도관 207호 대학원 교학팀 ※ 원서접수 전, 학과 사무실로 문의해 주세요.",
+  "apply_site": "",
+  "inquiry": "광원대학교 일반대학원 AI미디어솔루션학과 02-940-5618, ai-media@kw.ac.kr",
+  "eligibility": [
+   "중소기업 또는 중견기업 및 재직자 등"
+  ],
+  "documents": [],
+  "attachments": [
+   {
+    "name": "광운대학교 AI미디어솔루션학과(중소기업 계약학과) 2027학년도 전기 신입생 추가모집 포스터.pdf",
+    "path": "/webapp/upload/bizinfo/file/2026/12/202612071109400437.pdf",
+    "url": "https://www.bizinfo.go.kr/webapp/upload/bizinfo/file/2026/12/202612071109400437.pdf",
+    "download_url": "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000781791&fileSn=0&downloadToken=eyJhbGciOiJIUzI1NiJ9.eyJwdXJwb3NlIjoiZmlsZV9kb3dubG9hZCIsImlhdCI6MTc5Njc3MzkyMSwiYXRjaEZpbGVJZCI6IkZJTEVfMDAwMDAwMDAwNzgxNzkxIiwiZmlsZVNuIjoiMCJ9.A0bFMajSK-y0j0FBsP87dTV18tEYrYt48d3owgSlgeg"
+   }
+  ],
+  "fields": {
+   "소관부처·지자체": "중소벤처기업부",
+   "사업수행기관": "중소벤처기업진흥공단",
+   "신청기간": "2026.12.07 ~\n2026.12.11",
+   "사업개요": "광운대학교에서는 이공계 중심 코딩 교육에서 벗어나, 인문사회계열 미디어 재직자가 생성형 AI를 곧바로 실무에 적용하도록 설계된 목적 지향형 석사과정입니다.\n☞ 중소기업 또는 중견기업 및 재직자 등\n※ 자세한 지원대상 내용 공고문 참조\n☞ 중소기업 재직자형, 중견기업(매출 3천억 미만), 중견기업(매출 3천역 이상), 중소기업 동시채용형 지원\n※ 자세한 지원제도 공고문 참조",
+   "사업신청방법": "방문 또는 우편 접수\n- 접수처 : (01897) 서울 노원구 광운로 20, 광운대학교 화도관 207호 대학원 교학팀\n※ 원서접수 전, 학과 사무실로 문의해 주세요.",
+   "문의처": "광원대학교 일반대학원 AI미디어솔루션학과 02-940-5618, ai-media@kw.ac.kr"
+  }
+ }
+}

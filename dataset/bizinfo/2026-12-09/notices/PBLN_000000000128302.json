@@ -1,0 +1,59 @@
+{
+ "board": {
+  "no": "1122",
+  "field": "창업",
+  "title": "[강원] 태백시 청년 창업자 DB 및 홍보 운영 참여 기업 모집 공고(태백청년센터)",
+  "period": "2026-12-07 ~ 2027-10-29",
+  "ministry": "강원특별자치도",
+  "agency": "강원특별자치도경제진흥원",
+  "posted": "2026-12-08",
+  "views": "1636",
+  "pblancId": "PBLN_000000000128302",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128302"
+ },
+ "notice": {
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128302",
+  "title": "[강원] 태백시 청년 창업자 DB 및 홍보 운영 참여 기업 모집 공고(태백청년센터)",
+  "category": "창업",
+  "posted_at": "2026.12.08",
+  "publisher": "강원특별자치도",
+  "agency": "강원특별자치도경제진흥원",
+  "period_text": "2026.12.07 ~ 2027.10.29",
+  "period_start": "2026-12-07",
+  "period_end": "2027-10-29",
+  "deadline": "2027-10-29T23:59:59+09:00",
+  "deadline_note": "공고문에 시각 표기가 없어 마감일 23:59:59로 두었습니다.",
+  "summary": "태백 관내 청년 창업자의 사업화 지원을 위해 아래와 같이 청년 창업자 DB 및 제품 홍보 지원 참여 기업을 모집하오니 관심이 있는 분들의 많은 참여를 바랍니다.\n☞ 태백 소재 청년 창업자(만18세 이상 49세 이하)\n※ 신청일 기준 주민등록등본상 주소지와 사업자등록증 사업장 소재지 모두 태백시인자\n☞ 태백 청년 창업자 제품ㆍ서비스 정보 등 DB구축과 온라인 홍보 콘텐츠 제작 및 홍보 지원\n- DB 구축 : 참여 기본 정보 및 제품ㆍ서비스 정보 수집ㆍ정리\n- 온라인 홍보 : 태백청년센터 홈페이지 내 기업ㆍ제품 소개 페이지 등 콘텐츠 제작 및 SNS 활용 홍보",
+  "guidance": [
+   "태백 소재 청년 창업자(만18세 이상 49세 이하)",
+   "태백 청년 창업자 제품ㆍ서비스 정보 등 DB구축과 온라인 홍보 콘텐츠 제작 및 홍보 지원"
+  ],
+  "support": [
+   "태백 청년 창업자 제품ㆍ서비스 정보 등 DB구축과 온라인 홍보 콘텐츠 제작 및 홍보 지원"
+  ],
+  "apply_method": "온라인 접수 (태백청년센터)",
+  "apply_site": "온라인신청 바로가기",
+  "inquiry": "태백청년센터 033-806-8001",
+  "eligibility": [
+   "태백 소재 청년 창업자(만18세 이상 49세 이하)"
+  ],
+  "documents": [],
+  "attachments": [
+   {
+    "name": "태백 청년 창업자 DB 구축 및 제품 홍보 참여 기업 모집.pdf",
+    "path": "/webapp/upload/bizinfo/file/2026/12/202612081312410928.pdf",
+    "url": "https://www.bizinfo.go.kr/webapp/upload/bizinfo/file/2026/12/202612081312410928.pdf",
+    "download_url": "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000781870&fileSn=0&downloadToken=eyJhbGciOiJIUzI1NiJ9.eyJwdXJwb3NlIjoiZmlsZV9kb3dubG9hZCIsImlhdCI6MTc5Njc3Mzg3NywiYXRjaEZpbGVJZCI6IkZJTEVfMDAwMDAwMDAwNzgxODcwIiwiZmlsZVNuIjoiMCJ9.8IYucZfBZ5mzt2JXeeO7yjckBMhngsKsVGn8LUb_yy4"
+   }
+  ],
+  "fields": {
+   "소관부처·지자체": "강원특별자치도",
+   "사업수행기관": "강원특별자치도경제진흥원",
+   "신청기간": "2026.12.07 ~\n2027.10.29",
+   "사업개요": "태백 관내 청년 창업자의 사업화 지원을 위해 아래와 같이 청년 창업자 DB 및 제품 홍보 지원 참여 기업을 모집하오니 관심이 있는 분들의 많은 참여를 바랍니다.\n☞ 태백 소재 청년 창업자(만18세 이상 49세 이하)\n※ 신청일 기준 주민등록등본상 주소지와 사업자등록증 사업장 소재지 모두 태백시인자\n☞ 태백 청년 창업자 제품ㆍ서비스 정보 등 DB구축과 온라인 홍보 콘텐츠 제작 및 홍보 지원\n- DB 구축 : 참여 기본 정보 및 제품ㆍ서비스 정보 수집ㆍ정리\n- 온라인 홍보 : 태백청년센터 홈페이지 내 기업ㆍ제품 소개 페이지 등 콘텐츠 제작 및 SNS 활용 홍보",
+   "사업신청방법": "온라인 접수 (태백청년센터)",
+   "사업신청사이트": "온라인신청 바로가기",
+   "문의처": "태백청년센터 033-806-8001"
+  }
+ }
+}
