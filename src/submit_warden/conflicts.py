@@ -120,10 +120,15 @@ def limit_conflicts(notice: Notice) -> list[dict[str, Any]]:
             "dimension": dimension,
             "quote_a": first["quote"],
             "quote_b": second["quote"],
-            "reason": "같은 %s 의 %s 상한이 %s 와 %s 로 두 번 적혀 있습니다." % (subject, _dimension_label(dimension),
-                                                                      first["raw"], second["raw"]),
+            "reason": "같은 대상(%s)의 %s 상한이 %s와 %s로 두 번 적혀 있습니다."
+                      % (_display(subject), _dimension_label(dimension), first["raw"], second["raw"]),
         })
     return conflicts
+
+
+def _display(subject: str) -> str:
+    """Uppercase a latin subject, leave a Korean one alone."""
+    return subject.upper() if subject.isascii() else subject
 
 
 def _dimension_label(dimension: str) -> str:
@@ -192,7 +197,7 @@ def field_negation_conflicts(notice: Notice) -> list[dict[str, Any]]:
                 "field": "required_field",
                 "quote_a": other,
                 "quote_b": line,
-                "reason": "%s 를 요구하는 동시에 %s 문장이 붙어 있습니다. 두 요건을 같은 제출물로 함께 채울 수 있는지 원문만으로는 정해지지 않습니다."
+                "reason": "두 필수 항목이 한 제출물에서 서로를 막습니다. %s / %s. 같은 제출물로 둘을 함께 채울 수 있는지 원문만으로는 정해지지 않습니다."
                           % (other, line),
             })
             break

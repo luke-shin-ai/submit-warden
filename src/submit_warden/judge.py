@@ -182,8 +182,8 @@ def judge(
     # 3. Two readings of the same field. Stop before acting.
     if conflicts:
         first = conflicts[0]
-        return answer(HOLD, "공지 안에서 같은 항목이 두 값으로 읽힙니다: %s 서로 다른 공식 출처가 다른 값을 말할 때 "
-                            "한쪽을 골라 단정하지 않습니다." % first.get("reason", ""), notify=True)
+        return answer(HOLD, "공지 안에서 같은 항목이 두 값으로 읽힙니다. %s 한쪽을 골라 단정하지 않습니다."
+                      % first.get("reason", ""), notify=True)
 
     # 4. Eligibility got stricter. Never decide this alone.
     blockers = [finding for finding in findings if finding.severity == "blocker"]
