@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10T08:57:55+09:00",
-  "labels": "/workspace/hackathons/langchain-korea-2026/submit-warden/eval/labels.csv",
+  "generated_at": "2026-12-10T09:02:56+09:00",
+  "labels": "eval/labels.csv",
   "judge": {
     "mode": "graph",
     "model": null,

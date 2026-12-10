@@ -489,7 +489,7 @@ def run_eval(labels: str | Path = LABELS, judge: str = "policy", model=None,
     core_score = score(rows, answers["core"])
     report = {
         "generated_at": to_iso(models.now_default()),
-        "labels": str(labels),
+        "labels": _portable(labels),
         "judge": {
             "mode": judge,
             "model": _model_label(model),
@@ -515,6 +515,14 @@ def run_eval(labels: str | Path = LABELS, judge: str = "policy", model=None,
         "answers": answers,
     }
     return report
+
+
+def _portable(path: str | Path) -> str:
+    """A path as a reader of the report should see it, never a local absolute one."""
+    try:
+        return Path(path).resolve().relative_to(ROOT).as_posix()
+    except (ValueError, OSError):
+        return Path(path).name
 
 
 def _model_label(model) -> str | None:
