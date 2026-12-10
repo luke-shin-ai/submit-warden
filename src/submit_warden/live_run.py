@@ -34,7 +34,7 @@ from .live import USER_AGENT, fetch
 from .models import PriorState, parse_iso, to_iso
 from .policy import Prefs
 from .reader import _first_json_object, compare_readings, extract_with_model, validate_reading
-from .session import Session
+from .core import CoreSession
 from .snapshot import parse_snapshot_file, parse_snapshot_text
 
 LIVE_ROOT = "runs/live"
@@ -251,16 +251,19 @@ def run_live(
         if stale.exists():
             stale.unlink()
     prefs = Prefs.load(fixture_dir / "policy.json") if fixture_dir and (fixture_dir / "policy.json").exists() else Prefs()
-    session = Session.open(contest_id, db_path, out, moment, prefs)
+    session = CoreSession.open(contest_id, db_path, out, moment, prefs)
     session.seed(prior)
+    # The fetched notice is one file on disk; the read tool is pointed at it.
+    session.register_source("live-notice.json", out / "live-notice.json")
 
     model_name = describe_model() if model is not None else "(모델 없음)"
     agent_record: dict = {"attempted": bool(use_agent and model is not None)}
 
     if use_agent and model is not None:
         request = (
-            "원문 %s 를 reader 에게 읽히고, 판단 도구 load_and_diff 에는 판단 파일 %s 를 넘기세요. 판단 파일은 파서가 만든 스냅샷입니다."
-            % (reader_target.name, (out / "live-notice.json").name)
+            "대회 %s 의 공지 원문을 read_notice 로 읽고, read_prior_state 와 read_submission_status 로 사실을 확인한 뒤 "
+            "record_judgment 로 판단을 남기세요. act 이면 propose_action 까지 준비합니다. 판단 파일은 파서가 만든 스냅샷입니다."
+            % contest_id
         )
         try:
             outcome = run_agent(session, request, lambda value: [{"type": "approve"}] if approve else [{"type": "reject"}],
@@ -311,12 +314,15 @@ def run_live(
     # If the model path did not reach a decision, the deterministic layer still
     # gets the same reading and decides; the record says which path produced it.
     if session.decision is None:
-        session.reader_iso = reader_reading.get("deadline") if reader_reading.get("ok", True) else None
-        session.load(out / "live-notice.json")
-        session.decide()
-        if approve and session.decision.actions_created and not session.decision.consistency.get("conflict"):
-            action = session.decision.actions_created[0]
-            session.propose_and_execute(action.kind, action.summary, session.evidence_hash)
+        session.read_notice(contest_id, "live-notice.json")
+        judgment = session.policy_judgment()
+        session.record_judgment(judgment["action"], judgment["reason"], recheck_at=judgment.get("recheck_at") or "",
+                                decided_by="policy-live")
+        session.apply_judgment()
+        if approve and session.decision.action == "act":
+            session.propose_action(judgment.get("kind") or "prepare_submission",
+                                   judgment.get("summary") or "바뀐 요건으로 점검표를 다시 만듭니다.",
+                                   session.evidence_hash)
         agent_record["ok"] = agent_record.get("ok", False)
         agent_record["fallback"] = "결정론 경로로 마감했습니다."
 

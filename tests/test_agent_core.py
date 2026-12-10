@@ -134,3 +134,12 @@ def test_the_sqlite_checkpointer_keeps_the_thread_for_a_later_process(tmp_path: 
     state = reopened.get_tuple({"configurable": {"thread_id": "test-thread"}})
     assert state is not None
     assert state.checkpoint["channel_values"]
+
+
+def test_the_cli_says_which_key_is_missing(tmp_path: Path, monkeypatch):
+    """A judge without a key should get a sentence, not a traceback."""
+    monkeypatch.delenv("SUBMIT_WARDEN_MODEL", raising=False)
+    from submit_warden.cli import main
+
+    code = main(["agent", "--fixture", "01_deadline_moved", "--out", str(tmp_path)])
+    assert code == 2

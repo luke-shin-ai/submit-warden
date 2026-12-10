@@ -130,8 +130,8 @@ def cmd_doctor(args: argparse.Namespace) -> int:
 
 def cmd_agent(args: argparse.Namespace) -> int:
     from .agent import run_agent
-    from .models import parse_iso
-    from .session import Session
+    from .core import CoreSession
+    from .models import PriorState, parse_iso
 
     fixture = Path(args.fixture)
     if not fixture.is_absolute():
@@ -142,11 +142,13 @@ def cmd_agent(args: argparse.Namespace) -> int:
     out = Path(args.out) / fixture.name
     now = parse_iso(args.now or step.get("now") or meta.get("now") or "2026-12-18T20:00:00+09:00")
     prior_path = fixture / "prior_state.json"
-    from .models import PriorState
 
-    session = Session.open(meta["contest_id"], out / "state.sqlite", out, now, Prefs.load(args.policy) if args.policy else None)
+    session = CoreSession.open(meta["contest_id"], out / "state.sqlite", out, now,
+                               Prefs.load(args.policy) if args.policy else None)
     session.seed(PriorState.from_dict(json.loads(prior_path.read_text(encoding="utf-8"))))
     notice_path = fixture / step.get("notice", "notice_01.html")
+    session.register_source(str(notice_path), notice_path)
+    session.register_source(notice_path.name, notice_path)
 
     approvals = meta.get("approvals", [])
     counter = {"n": 0}
@@ -163,30 +165,35 @@ def cmd_agent(args: argparse.Namespace) -> int:
         return [{"type": "approve"}]
 
     request = args.request or (
-        "공지 스냅샷 %s 를 읽고 판단한 뒤, 필요한 승인 요청까지 준비해 주세요." % notice_path
+        "대회 %s 의 공지 스냅샷 %s 를 read_notice 로 읽고, read_prior_state 와 read_submission_status 로 사실을 확인한 뒤 "
+        "record_judgment 로 판단을 남기세요. act 이면 propose_action 까지 준비해 주세요."
+        % (meta["contest_id"], notice_path.name)
     )
-    output = run_agent(session, request, approval_callback, thread_id="sw-%s" % fixture.name)
+    try:
+        output = run_agent(session, request, approval_callback, thread_id="sw-%s" % fixture.name)
+    except RuntimeError as error:
+        print("모델을 열지 못했습니다: %s" % error, file=sys.stderr)
+        print("키 없이 판단 경로를 보려면 python3 -m submit_warden demo 또는 make eval 을 쓰십시오.", file=sys.stderr)
+        return 2
     if args.record:
         from .agent import describe_model
         from .live_run import _final_message, _messages_summary
 
         messages = output["result"].get("messages", []) if isinstance(output["result"], dict) else []
-        calls, reader_reading = _messages_summary(messages)
+        calls, _subagent_reading = _messages_summary(messages)
+        judgment = session.judgment or {}
         record = {
             "fixture": fixture.name,
             "model": describe_model(),
             "interrupts_answered": output["interrupts_answered"],
             "tool_calls": calls,
-            "reader_subagent": reader_reading,
+            "judgment": {key: judgment.get(key) for key in ("action", "reason", "quotes", "decided_by", "unverified")},
             "final_message": _final_message(messages),
             "consistency": session.consistency,
             "state": session.decision.state if session.decision else None,
             "reasons": session.decision.reasons if session.decision else [],
             "evidence_sha256": session.evidence_hash,
-            "actions": [
-                {"action_id": action.action_id, "kind": action.kind, "status": action.status}
-                for action in (session.decision.actions_created if session.decision else [])
-            ],
+            "actions": session.store.open_actions(meta["contest_id"]),
             "artifacts": sorted(str(path.relative_to(out)) for path in (out / "artifacts").rglob("*") if path.is_file())
             if (out / "artifacts").exists() else [],
             "note": "모델이 실제로 돈 깊은 에이전트 경로 기록입니다. 외부 행동은 하지 않았습니다.",

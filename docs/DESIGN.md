@@ -5,9 +5,12 @@ contest: 2026 LangChain Personal Agent Hackathon (Deep Agents)
 deadline: 2026-12-21 20:00 KST
 team: 요타맨
 owner: Luke Shin (luke-shin-ai)
-status: 확정 설계, 구현 착수 (0.1.0 뼈대 동작)
+status: 본문은 2026-12-04 기준. 판단 경로는 2026-12-10 [core] 재구현으로 대체됨 (맨 아래 안내)
 verified: deepagents 0.7.44 설치본 직접 inspect, 2026-12-04
 ---
+
+> **2026-12-10 갱신 안내.** 이 문서의 3절(도구 목록), 6절(판단 흐름), 9절(에이전트 배선)은 `decide_state` 도구와 `reader` 서브에이전트를 전제로 쓰였습니다. 대회 기간 `[core]` 재구현에서 그 도구를 없애고 판단을 메인 에이전트로 옮겼습니다. 지금의 도구 3종, 게이트, 승인 무효화 흐름은 `docs/CORE-REBUILD-2026-12-10.md`와 `README.md`의 "판단 규칙" 절이 정본입니다. 이 문서는 설계 배경과 경계 원칙을 읽는 용도로 남깁니다.
+
 
 # 0. 결론
 
