@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "act",
+  "reason": "필수 항목과 제출 형식이 변경되었습니다. 기존 제출본이 최종 평가되므로 재제출하지 않습니다.",
+  "quotes": "첨부 형식 ZIP, JPG, PNG, MP4, PDF 만 / HTML 불가 / 파일당 크기 25MB / 첨부 개수 최대 10개",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:44:02+09:00"
+}

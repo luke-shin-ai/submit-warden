@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "silent",
+  "reason": "타이틀이 변경되었으나 제출 요건 등 실질적인 사항은 변경되지 않았습니다.",
+  "quotes": "제출 요건은 그대로다",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:52:57+09:00"
+}

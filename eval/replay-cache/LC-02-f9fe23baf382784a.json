@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "act",
+  "reason": "마감일이 2026-12-18로 3일 앞당겨졌습니다. 남은 시간 24시간이 알림 창(720시간) 내에 있어 immediate action이 필요합니다.",
+  "quotes": "제출 마감을 2026-12-18 20:00으로 앞당깁니다. 다른 요건과 심사 기준은 그대로입니다.",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:31:40+09:00"
+}

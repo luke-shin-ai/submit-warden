@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "act",
+  "reason": "심사 기준이 변경되어 대상을 노리는 사용자에게 제출을 권장합니다. Public 200장, Private 300장은 Public 상위 20팀만 채점이라는 새로운 규정이 적용됩니다.",
+  "quotes": "Public 200장, Private 300장은 Public 상위 20팀만 채점",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:36:34+09:00"
+}

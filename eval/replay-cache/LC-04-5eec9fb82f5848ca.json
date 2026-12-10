@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "silent",
+  "reason": "공지 본문이 변경되었으나 제출 요건과 마감, 심사 기준이 바뀌지 않았음을 안내하는 내용입니다.",
+  "quotes": "제출 요건과 마감, 심사 기준은 바뀌지 않았습니다.",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:32:45+09:00"
+}

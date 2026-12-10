@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "hold",
+  "reason": "공지 내에 규칙 §5와 Overview 배점표가 다른 점수 체계를 제시하고 있어 충돌이 발생했습니다.",
+  "quotes": "규칙 §5: 5개 항목 weighted equally. Overview: Creativity 10 / Relate and connected context 30 / Functionality and completeness 25 / Usefulness 20 / Documentation and reproducibility 15",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:56:20+09:00"
+}

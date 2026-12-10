@@ -14,6 +14,7 @@ from pathlib import Path
 from submit_warden.evaluate import (
     BUCKET_BY_ACTION,
     load_labels,
+    merge_reports,
     render_markdown,
     run_eval,
     score,
@@ -93,3 +94,62 @@ def test_results_files_are_written_where_the_makefile_points(tmp_path: Path):
     payload = json.loads(Path(paths["json"]).read_text(encoding="utf-8"))
     assert payload["core"]["action_hits"] == 30
     assert Path(paths["markdown"]).read_text(encoding="utf-8").startswith("# make eval")
+
+
+def test_part_runs_merge_into_the_same_report_as_one_run(tmp_path: Path):
+    """A split over a command time cap must not change a single number."""
+    ids = [row["id"] for row in load_labels()]
+    head, tail = ids[:9], ids[9:]
+    first = run_eval(judge="policy", work_root=tmp_path / "first", only=head)
+    second = run_eval(judge="policy", work_root=tmp_path / "second", only=tail)
+    parts = []
+    for name, part in (("first", first), ("second", second)):
+        path = tmp_path / (name + ".json")
+        path.write_text(json.dumps(part, ensure_ascii=False), encoding="utf-8")
+        parts.append(path)
+    merged = merge_reports(parts)
+    whole = run_eval(judge="policy", work_root=tmp_path / "whole")
+    assert merged["core"]["action_hits"] == whole["core"]["action_hits"] == 30
+    assert merged["baseline"]["action_hits"] == whole["baseline"]["action_hits"]
+    assert merged["core"]["errors"] == whole["core"]["errors"]
+    assert merged["comparison"] == whole["comparison"]
+    assert "2묶음" in merged["judge"]["note"]
+
+
+def test_a_recorded_verdict_replays_through_the_same_gate(tmp_path: Path, monkeypatch):
+    """`--judge replay` reads a recorded verdict and still meets the code gate.
+
+    The record here is a fixture, not a model run: the point is the reading
+    path, not the number it produces.
+    """
+    from submit_warden import evaluate as ev
+
+    rows = {row["id"]: row for row in load_labels()}
+    case = ev.load_case(rows["KW-06"])
+    monkeypatch.setattr(ev, "REPLAY_CACHE", tmp_path / "cache")
+    ev._write_cache(case, {
+        "model": "test:fixture",
+        "action": "hold",
+        "reason": "ZIP 상한이 20GB와 32GiB로 갈립니다.",
+        "quotes": "",
+        "unverified": [],
+        "recheck_at": "",
+        "recorded_at": "2026-12-10T00:00:00+09:00",
+    })
+    answer = ev.run_core(case, tmp_path / "work", judge="replay")
+    assert answer["action"] == "hold", answer
+    assert answer["state"] == "HELD"
+    assert answer["decided_by"] == "replay:test:fixture"
+
+
+def test_a_case_with_no_record_is_not_scored_as_a_guess(tmp_path: Path, monkeypatch):
+    from submit_warden import evaluate as ev
+
+    rows = {row["id"]: row for row in load_labels()}
+    case = ev.load_case(rows["KW-01"])
+    monkeypatch.setattr(ev, "REPLAY_CACHE", tmp_path / "empty-cache")
+    answer = ev.run_core(case, tmp_path / "work", judge="replay")
+    assert answer["action"] == "silent"
+    assert answer["decided_by"] == "replay-missing"
+    score_of = score([rows["KW-01"]], {"KW-01": answer})
+    assert score_of["action_hits"] == 0

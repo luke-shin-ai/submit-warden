@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "act",
+  "reason": "필수 필드 변경으로 인해 act 조치 필요. 영상 길이 요건이 '데모 영상(길이 제한 없음)'에서 '영상 5분 미만'으로 바뀌어 사용자가 대상 달성을 위해 제출을 조정해야 함.",
+  "quotes": "데모 영상 5분 미만(초과분은 심사 안 함)",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:52:19+09:00"
+}

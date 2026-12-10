@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "silent",
+  "reason": "제목만 변경되었을 뿐, 자격 요건, 필수 필드, 심사 기준 등 실질적인 변경 사항이 없습니다. 공지 본문 내의 상금 및 슬롯 수 언급은('15슬롯은 오기다') 스스로 모순을 해소하고 있습니다. structured 데이터에 충돌이나 자격 제한 변화가 없습니다.",
+  "quotes": "상금 표 정정: 현금 5만 달러, 16개 슬롯",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:50:55+09:00"
+}

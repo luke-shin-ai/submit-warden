@@ -1,12 +1,19 @@
 {
-  "generated_at": "2026-12-10T09:03:56+09:00",
+  "generated_at": "2026-12-10T14:00:47+09:00",
   "labels": "eval/labels.csv",
   "judge": {
     "mode": "policy",
     "model": null,
-    "prompt_version": "core-2026-12-10",
+    "prompt_version": "core-2026-12-10e",
     "note": "judge.py 의 규칙이 모델 자리를 대신합니다. 키가 필요 없고 같은 입력에 같은 답을 냅니다.",
-    "cache_dir": null
+    "usage": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "elapsed_seconds": 0.0,
+    "cache_dir": "eval/replay-cache"
   },
   "baseline": {
     "rows": 30,
@@ -933,7 +940,7 @@
         "hit": 1
       }
     },
-    "note": "Deep Agents loop with three read tools and the agent's judgement"
+    "note": "Deep Agents loop with four read tools and the agent's judgement"
   },
   "comparison": [
     {

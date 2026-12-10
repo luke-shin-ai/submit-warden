@@ -1,0 +1,11 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "act",
+  "reason": "필수 필드('공개 저장소, topic relate')가 추가되어 제출 형식에 변화가 있어 act를 진행합니다.",
+  "quotes": "public repository must be tagged with the GitHub topic relate (Sections 3 and 4)",
+  "unverified": [
+    "없음"
+  ],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:55:44+09:00"
+}

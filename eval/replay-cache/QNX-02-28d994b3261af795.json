@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "act",
+  "reason": "필수 요구사항이 '공개 저장소, LICENSE'에서 '공개 저장소, LICENSE (About 노출)'로 변경되어 act 조치를 취합니다.",
+  "quotes": "공개 저장소, LICENSE (About 노출)",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:49:01+09:00"
+}

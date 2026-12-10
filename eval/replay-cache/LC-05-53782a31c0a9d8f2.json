@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "defer",
+  "reason": "현재 시각(12-18 11:00)은 마감 48시간 전 알림 창(12-20 20:00) 밖에 있어 재확인 예약",
+  "quotes": "2026 LangChain Personal Agent Hackathon 제출 마감을 2026-12-24 20:00으로 연장합니다.",
+  "unverified": [],
+  "recheck_at": "2026-12-22T20:00:00+09:00",
+  "recorded_at": "2026-12-10T13:34:13+09:00"
+}

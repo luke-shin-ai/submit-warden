@@ -1,0 +1,11 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "act",
+  "reason": "필수 필드에 scene_evidence(240자)와 스키마에 없는 필드 금지가 추가되어 제출 형식이 변경되었습니다. 목표는 대상이며, 아직 제출되지 않았습니다.",
+  "quotes": "필드 정의는 evidence(240자), prevention(480자), references(0~3), risk_level, scene_evidence(240자)뿐이고 additionalProperties: false라서 없는 필드를 넣으면 그 줄이 무효다.",
+  "unverified": [
+    "없음"
+  ],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:39:07+09:00"
+}

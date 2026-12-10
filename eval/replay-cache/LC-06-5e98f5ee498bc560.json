@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "invalidate",
+  "reason": "열려 있는 승인 요청의 근거 필드인 required_field가 변경되어 기존 승인이 무효화되었습니다.",
+  "quotes": "2분 이내 영상",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:37:58+09:00"
+}

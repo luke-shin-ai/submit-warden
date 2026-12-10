@@ -1,12 +1,19 @@
 {
-  "generated_at": "2026-12-10T09:04:37+09:00",
+  "generated_at": "2026-12-10T14:01:23+09:00",
   "labels": "eval/labels.csv",
   "judge": {
     "mode": "graph",
     "model": null,
-    "prompt_version": "core-2026-12-10",
+    "prompt_version": "core-2026-12-10e",
     "note": "실제 deepagents 그래프를 돌리고 모델 자리에 스크립트 모델을 넣었습니다. 판단 규칙은 policy 와 같으므로 두 실행의 수치는 같아야 합니다.",
-    "cache_dir": null
+    "usage": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "elapsed_seconds": 0.0,
+    "cache_dir": "eval/replay-cache"
   },
   "baseline": {
     "rows": 30,
@@ -933,7 +940,7 @@
         "hit": 1
       }
     },
-    "note": "Deep Agents loop with three read tools and the agent's judgement"
+    "note": "Deep Agents loop with four read tools and the agent's judgement"
   },
   "comparison": [
     {

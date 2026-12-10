@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "silent",
+  "reason": "직전 공지 해시와 현재 공지 해시가 같아 중복된 공지입니다.",
+  "quotes": "접수 마감은 2026-12-14 18:00입니다.",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:45:36+09:00"
+}

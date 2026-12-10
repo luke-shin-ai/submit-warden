@@ -1,0 +1,11 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "silent",
+  "reason": "제목 변경 외에 공지 본문에 포함된 영상 길이, 공개 범위, 심사 기준 변경 관련 문구는 없습니다. 실질적인 변화가 없습니다.",
+  "quotes": "영상 길이, 공개 범위, 심사 기준은 바뀌지 않았다",
+  "unverified": [
+    "없음"
+  ],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:54:02+09:00"
+}

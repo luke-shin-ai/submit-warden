@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "silent",
+  "reason": "공지 본문은 마감 안내와 재제출 안내로 구성되며, 제출 형식이나 자격 요건에 변동이 없습니다.",
+  "quotes": "6회차 재제출 안내. 마감은 2026-12-13 10:00이고 마감 시점에 최고 점수가 자동 지정됩니다.",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:42:47+09:00"
+}

@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "silent",
+  "reason": "공지 제목이 바뀌었을 뿐 본문 내용은 마감 임박을 알리는 리마인더이며, 필수 요건이나 자격 요건에 변화가 없습니다.",
+  "quotes": "There are only 3 days left to complete your submission for Relate by Neo4j Hackathon. 마감 시각(2026-12-12 11:00 KST)과 제출 요건은 바뀌지 않았다.",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:59:31+09:00"
+}

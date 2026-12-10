@@ -3,7 +3,7 @@
     baseline   the pre-contest rule engine (`baseline.py`), which has no
                judging criteria field and therefore cannot see a scoring
                change at all
-    core       the rebuilt Deep Agents loop (`core.py`): three read tools,
+    core       the rebuilt Deep Agents loop (`core.py`): four read tools,
                the agent's judgement, the code gate, the approval flow
 
 The harness is deliberately the same for both. It loads a row of
@@ -40,10 +40,13 @@ import hashlib
 import json
 import os
 import sys
+import time
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+from langchain_core.callbacks import BaseCallbackHandler
 
 from . import models
 from .baseline import decide_baseline
@@ -66,7 +69,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LABELS = ROOT / "eval" / "labels.csv"
 RESULTS = ROOT / "eval" / "results"
 REPLAY_CACHE = ROOT / "eval" / "replay-cache"
-PROMPT_VERSION = "core-2026-12-10"
+PROMPT_VERSION = "core-2026-12-10e"  # e: the deadline rule carries its window branch
 
 BUCKET_BY_ACTION = {
     "act": "act",
@@ -85,6 +88,48 @@ JUDGE_NOTES = {
     "llm": "환경의 무료 모델 키로 실제 모델이 판단했습니다.",
     "replay": "실제 모델 실행에서 기록한 판단을 재생했습니다. 재생도 같은 코드 게이트를 지납니다.",
 }
+
+
+class UsageCounter(BaseCallbackHandler):
+    """Count what a real model run cost, without touching its answers.
+
+    The numbers are read off each model response: the call count, the input
+    and output tokens, and the wall clock of the judged case. They are
+    evidence for the report, not inputs to any decision.
+    """
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.calls = 0
+        self.prompt_tokens = 0
+        self.completion_tokens = 0
+        self.total_tokens = 0
+
+    def on_llm_end(self, response, **kwargs: Any) -> None:  # noqa: D401 - LangChain hook
+        self.calls += 1
+        usage: dict[str, Any] = {}
+        try:
+            generation = response.generations[0][0]
+            message = getattr(generation, "message", None)
+            usage = getattr(message, "usage_metadata", None) or {}
+        except (AttributeError, IndexError, TypeError):
+            usage = {}
+        if not usage:
+            usage = (getattr(response, "llm_output", None) or {}).get("token_usage") or {}
+        prompt = usage.get("input_tokens", usage.get("prompt_tokens", 0)) or 0
+        completion = usage.get("output_tokens", usage.get("completion_tokens", 0)) or 0
+        total = usage.get("total_tokens", 0) or (prompt + completion)
+        self.prompt_tokens += int(prompt)
+        self.completion_tokens += int(completion)
+        self.total_tokens += int(total)
+
+    def to_dict(self) -> dict[str, int]:
+        return {
+            "calls": self.calls,
+            "prompt_tokens": self.prompt_tokens,
+            "completion_tokens": self.completion_tokens,
+            "total_tokens": self.total_tokens,
+        }
 
 
 # ----------------------------------------------------------------- case data
@@ -209,8 +254,12 @@ def run_core(case: Case, work_dir: Path, judge: str = "policy", model=None) -> d
     session.read_submission_status(case.prior.contest_id)
 
     mode = judge
+    counter: UsageCounter | None = None
+    started = 0.0
     if judge == "llm":
-        _run_model_judgment(session, case, model)
+        counter = UsageCounter()
+        started = time.monotonic()
+        _run_model_judgment(session, case, model, counter)
         mode = "llm"
     elif judge == "graph":
         _run_graph_judgment(session, case)
@@ -248,6 +297,9 @@ def run_core(case: Case, work_dir: Path, judge: str = "policy", model=None) -> d
         }
         session.store.close()
         answer.update({"path": "core", "id": case.id})
+        if counter is not None:
+            answer["usage"] = counter.to_dict()
+            answer["elapsed_seconds"] = round(time.monotonic() - started, 2)
         return answer
 
     if session.decision is None:
@@ -292,6 +344,9 @@ def run_core(case: Case, work_dir: Path, judge: str = "policy", model=None) -> d
         "judgment_gate": "accepted",
     }
     answer.update({"path": "core", "id": case.id})
+    if counter is not None:
+        answer["usage"] = counter.to_dict()
+        answer["elapsed_seconds"] = round(time.monotonic() - started, 2)
     session.store.close()
     return answer
 
@@ -301,7 +356,7 @@ def _run_graph_judgment(session: CoreSession, case: Case) -> None:
 
     The script is written from the same rules the policy judge follows, so the
     numbers should match the policy run exactly. What this run adds is proof
-    that the verdicts travel through deepagents: the three read tools, the
+    that the verdicts travel through deepagents: the read tools, the
     judgement tool, the approval interrupt and the SQLite checkpointer.
     """
     from langgraph.types import Command
@@ -332,13 +387,14 @@ def _run_graph_judgment(session: CoreSession, case: Case) -> None:
 def _case_request(case: Case, source_name: str) -> str:
     return (
         "대회 %s 의 공지(%s)를 읽고 판단해 주세요. "
-        "read_notice, read_prior_state, read_submission_status 로 사실을 확인한 뒤 "
+        "read_notice, read_prior_state, read_submission_status, read_user_preferences 로 사실을 확인한 뒤 "
         "record_judgment 로 판단을 남기고, act 이면 propose_action 까지 준비해 주세요."
         % (case.prior.contest_id, source_name)
     )
 
 
-def _run_model_judgment(session: CoreSession, case: Case, model=None) -> None:
+def _run_model_judgment(session: CoreSession, case: Case, model=None,
+                        counter: "UsageCounter | None" = None) -> None:
     from .agent import default_model, describe_model, run_agent
 
     model = model or default_model()
@@ -352,6 +408,7 @@ def _run_model_judgment(session: CoreSession, case: Case, model=None) -> None:
         approve,
         model=model,
         thread_id="eval-%s" % case.id,
+        callbacks=[counter] if counter is not None else None,
     )
     if session.judgment:
         _write_cache(case, {
@@ -472,35 +529,33 @@ def claims(rows: list[dict[str, str]], answers: dict[str, dict[str, Any]]) -> di
     }
 
 
-def run_eval(labels: str | Path = LABELS, judge: str = "policy", model=None,
-             work_root: str | Path | None = None, only: list[str] | None = None) -> dict[str, Any]:
-    rows = load_labels(labels)
-    if only:
-        wanted = set(only)
-        rows = [row for row in rows if row["id"] in wanted]
-    work_root = Path(work_root) if work_root else Path(os.environ.get("SUBMIT_WARDEN_EVAL_WORK", ROOT / "runs" / "eval"))
-    answers = {"baseline": {}, "core": {}}
-    for row in rows:
-        case = load_case(row, root=Path(labels).resolve().parents[1] if Path(labels).name == "labels.csv" else ROOT)
-        answers["baseline"][case.id] = run_baseline(case, work_root / "baseline" / case.id)
-        answers["core"][case.id] = run_core(case, work_root / "core" / case.id, judge=judge, model=model)
-
+def _build_report(rows: list[dict[str, str]], answers: dict[str, dict[str, Any]],
+                  judge: str, model) -> dict[str, Any]:
+    """One report from the answers. Used by a single run and by a merged one."""
     baseline_score = score(rows, answers["baseline"])
     core_score = score(rows, answers["core"])
-    report = {
+    usage = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
+    elapsed = 0.0
+    for answer in answers["core"].values():
+        for key, value in (answer.get("usage") or {}).items():
+            usage[key] = usage.get(key, 0) + int(value)
+        elapsed += float(answer.get("elapsed_seconds") or 0.0)
+    return {
         "generated_at": to_iso(models.now_default()),
-        "labels": _portable(labels),
+        "labels": _portable(LABELS),
         "judge": {
             "mode": judge,
             "model": _model_label(model),
             "prompt_version": PROMPT_VERSION,
             "note": JUDGE_NOTES.get(judge, ""),
+            "usage": usage,
+            "elapsed_seconds": round(elapsed, 2),
             "cache_dir": str(REPLAY_CACHE.relative_to(ROOT)) if REPLAY_CACHE.exists() else None,
         },
         "baseline": {**baseline_score, "claims": claims(rows, answers["baseline"]),
-                      "note": "pre-contest rule engine: no judging criteria field, no conflict reading"},
+                     "note": "pre-contest rule engine: no judging criteria field, no conflict reading"},
         "core": {**core_score, "claims": claims(rows, answers["core"]),
-                 "note": "Deep Agents loop with three read tools and the agent's judgement"},
+                 "note": "Deep Agents loop with four read tools and the agent's judgement"},
         "comparison": [
             {
                 "id": row["id"],
@@ -514,6 +569,77 @@ def run_eval(labels: str | Path = LABELS, judge: str = "policy", model=None,
         ],
         "answers": answers,
     }
+
+
+def _run_core_safely(case: Case, work_dir: Path, judge: str, model=None) -> dict[str, Any]:
+    """One case through the core path. A provider failure is a result, not a crash.
+
+    With a real model the failure modes are outside this code: a rate limit
+    that outlasts the retries, a tool call the provider refuses to parse. If
+    one case dies, the remaining cases still get measured, and the report
+    shows the failure instead of a missing row.
+    """
+    try:
+        return run_core(case, work_dir, judge=judge, model=model)
+    except Exception as error:  # noqa: BLE001 - the whole point is to keep going
+        if judge != "llm":
+            raise
+        return {
+            "action": "error",
+            "state": "ERROR",
+            "reasons": ["실행 오류: %s: %s" % (type(error).__name__, str(error)[:300])],
+            "decided_by": "llm-error",
+            "path": "core",
+            "id": case.id,
+            "error": True,
+        }
+
+
+def run_eval(labels: str | Path = LABELS, judge: str = "policy", model=None,
+             work_root: str | Path | None = None, only: list[str] | None = None) -> dict[str, Any]:
+    rows = load_labels(labels)
+    if only:
+        wanted = set(only)
+        rows = [row for row in rows if row["id"] in wanted]
+    work_root = Path(work_root) if work_root else Path(os.environ.get("SUBMIT_WARDEN_EVAL_WORK", ROOT / "runs" / "eval"))
+    answers = {"baseline": {}, "core": {}}
+    for row in rows:
+        case = load_case(row, root=Path(labels).resolve().parents[1] if Path(labels).name == "labels.csv" else ROOT)
+        answers["baseline"][case.id] = run_baseline(case, work_root / "baseline" / case.id)
+        answers["core"][case.id] = _run_core_safely(case, work_root / "core" / case.id, judge=judge, model=model)
+
+    report = _build_report(rows, answers, judge, model)
+    report["labels"] = _portable(labels)
+    return report
+
+
+def merge_reports(paths: list[str | Path]) -> dict[str, Any]:
+    """Join part runs made with `--only` into the one report over all 30.
+
+    A command runner that caps a single process at a few minutes splits the
+    label set into parts. Every part is the same harness over whole cases, so
+    the parts together hold exactly the answers a single run would have, and
+    the numbers here are recomputed with the same `score`.
+    """
+    rows = load_labels()
+    answers: dict[str, dict[str, Any]] = {"baseline": {}, "core": {}}
+    mode = "llm"
+    model = None
+    for path in paths:
+        part = json.loads(Path(path).read_text(encoding="utf-8"))
+        mode = (part.get("judge") or {}).get("mode") or mode
+        model = model or (part.get("judge") or {}).get("model")
+        for name in ("baseline", "core"):
+            answers[name].update((part.get("answers") or {}).get(name) or {})
+    missing = [row["id"] for row in rows if row["id"] not in answers["core"]]
+    if missing:
+        raise SystemExit("합칠 수 없습니다. 빠진 사례: %s" % ", ".join(missing))
+    report = _build_report(rows, answers, mode, model)
+    report["judge"]["note"] = (
+        JUDGE_NOTES.get(mode, "")
+        + (" 실행 시간 제한 때문에 사례를 %d묶음으로 나누어 돌렸고, 묶음별 답을 그대로 합쳐 한 장으로 채점했습니다." % len(paths)
+           if len(paths) > 1 else "")
+    )
     return report
 
 
@@ -546,6 +672,12 @@ def render_markdown(report: dict[str, Any]) -> str:
     if report["judge"].get("note"):
         lines.append("")
         lines.append(report["judge"]["note"])
+    usage = report["judge"].get("usage") or {}
+    if usage.get("calls"):
+        lines.append("")
+        lines.append("모델 호출 %d회, 입력 %d 토큰, 출력 %d 토큰, 합계 %d 토큰, 판단 소요 %.1f초." % (
+            usage["calls"], usage["prompt_tokens"], usage["completion_tokens"],
+            usage["total_tokens"], report["judge"].get("elapsed_seconds") or 0.0))
     lines.append("")
     lines.append("## 1. 전체")
     lines.append("")
@@ -641,8 +773,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--work", default=None, help="사례별 상태 파일을 둘 디렉터리")
     parser.add_argument("--out", default=str(RESULTS))
     parser.add_argument("--only", default=None, help="사례 id 쉼표 목록. 일부만 채점합니다")
+    parser.add_argument("--merge", default=None,
+                        help="--only 로 나누어 만든 결과 JSON 목록(쉼표 구분)을 한 장으로 합칩니다")
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
+
+    if args.merge:
+        merged = merge_reports([item.strip() for item in args.merge.split(",") if item.strip()])
+        paths = write_results(merged, args.out)
+        if not args.quiet:
+            print(render_markdown(merged))
+            print("결과 파일: %s" % paths["markdown"])
+        return 0
 
     judge = _resolve_judge(args.judge)
     if judge == "llm" and args.model:

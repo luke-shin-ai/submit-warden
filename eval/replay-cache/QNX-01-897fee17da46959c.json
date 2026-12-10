@@ -1,0 +1,11 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "act",
+  "reason": "필수 필드 변경으로 제출 형식이 바뀌었습니다. 목표와 무관하게 act를 진행합니다. (이미 제출된 경우 마지막 제출본만 평가된다는 점 유의)",
+  "quotes": "YouTube 영상 3분 이내",
+  "unverified": [
+    "없음"
+  ],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:48:23+09:00"
+}

@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "silent",
+  "reason": "심사 기준이 변경되었으나, 사용자의 목표가 '참가'이므로 silent입니다.",
+  "quotes": "LLM 30점: 판단 근거 40%, 예방수칙 40%, 출처 20%",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:40:16+09:00"
+}

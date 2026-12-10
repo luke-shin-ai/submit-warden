@@ -1,0 +1,11 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "hold",
+  "reason": "공지 내 eligibility 항목에 상반되는 두 진술이 존재하여 한쪽을 선택할 수 없다. '규칙: New projects only, 이전 프로젝트 불가'와 'Overview: 신규 또는 기존 확장 모두 환영'이 충돌한다.",
+  "quotes": "규칙: New projects only, 이전 프로젝트 불가\nOverview: 신규 또는 기존 확장 모두 환영",
+  "unverified": [
+    "없음"
+  ],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:57:02+09:00"
+}

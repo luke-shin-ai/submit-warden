@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "silent",
+  "reason": "본문 기술 표기 방식만 달라졌을 뿐, 마감일, 자격 요건, 필수 제출 항목 등에는 변화가 없습니다.",
+  "quotes": "4-4 필요기술: 발생 경로 예측, 대기오염물질 분석, 확산 예측, 영향 평가.",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:45:10+09:00"
+}

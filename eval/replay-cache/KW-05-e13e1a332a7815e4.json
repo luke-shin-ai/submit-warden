@@ -1,0 +1,9 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "action": "silent",
+  "reason": "본문 문구가만 바뀐 것으로, 추가적인 판단은 필요하지 않습니다.",
+  "quotes": "학습 사진의 sample_id 앞부분은 같은 사고 사례를 뜻하지 않습니다.",
+  "unverified": [],
+  "recheck_at": "",
+  "recorded_at": "2026-12-10T13:41:16+09:00"
+}
