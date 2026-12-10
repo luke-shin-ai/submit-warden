@@ -36,7 +36,7 @@ class ScriptedModel(BaseChatModel):
 
 
 def scripted_steps(judgment: dict[str, Any], contest_id: str, source: str) -> Callable[[list[Any]], list[dict[str, Any]]]:
-    """The order the system prompt asks for: three reads, a judgement, an action."""
+    """The order the system prompt asks for: reads, a judgement, an action."""
     steps: list[list[dict[str, Any]]] = [
         [{"name": "read_notice", "args": {"contest_id": contest_id, "notice_url": source}, "id": "c1"}],
         [{"name": "read_prior_state", "args": {"contest_id": contest_id}, "id": "c2"}],

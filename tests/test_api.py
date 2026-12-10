@@ -101,6 +101,7 @@ def test_agent_builds_with_the_three_reads_and_the_approval_gate(tmp_path: Path)
 
     names = [tool.name for tool in build_tools(session)]
     assert names[:3] == ["read_notice", "read_prior_state", "read_submission_status"]
+    assert "read_user_preferences" in names
     assert "decide_state" not in names
 
     checkpointer = sqlite_checkpointer(tmp_path / "state.sqlite")

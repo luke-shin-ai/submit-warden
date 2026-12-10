@@ -1,4 +1,4 @@
-"""The [core] loop: three read tools, one judgement, one approval gate.
+"""The [core] loop: four read tools, one judgement, one approval gate.
 
 This module is what the contest period rebuilt on top of `deepagents`.
 
@@ -62,6 +62,7 @@ from .models import (
     Notice,
     PriorState,
     evidence_sha256,
+    hours_between,
     new_action_id,
     parse_iso,
     portable_path,
@@ -222,6 +223,31 @@ class CoreSession:
             "note": "이미 제출했다면 다시 올릴 때 마지막 제출본만 평가됩니다." if submitted else "",
         }
         self.log("tool_call", {"tool": "read_submission_status", "submitted": submitted})
+        return payload
+
+    def read_user_preferences(self) -> dict[str, Any]:
+        """The person on whose behalf this run judges: goal, window, clock.
+
+        Two of the rules are about the person, not the notice. A scoring change
+        is worth interrupting for someone chasing the prize and not for
+        someone who only wants to take part. A deadline change outside the
+        notification window is scheduled, not sent. The hours left are
+        computed here so the model does not do date arithmetic of its own.
+        """
+        hours_left = None
+        if self.notice:
+            hours_left = round(hours_between(parse_iso(self.notice.deadline), self.now), 2)
+        payload = {
+            "goal": self.prefs.goal,
+            "goal_reading": "대상을 노립니다" if self.prefs.goal == "grand_prize" else "참가가 목적입니다",
+            "notify_window_hours": self.prefs.notify_window_hours,
+            "now": to_iso(self.now),
+            "hours_to_deadline": hours_left,
+            "inside_notify_window": (hours_left is not None and 0 <= hours_left <= self.prefs.notify_window_hours),
+            "note": "알림 창 안이면 지금 알리고, 밖이면 재확인을 예약합니다. 남은 시간은 지금 공지의 마감 기준입니다.",
+        }
+        self.log("tool_call", {"tool": "read_user_preferences", "goal": self.prefs.goal,
+                               "window_hours": self.prefs.notify_window_hours})
         return payload
 
     # judgement --------------------------------------------------------

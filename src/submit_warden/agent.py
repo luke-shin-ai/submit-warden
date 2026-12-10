@@ -41,10 +41,15 @@ SYSTEM_PROMPT = """당신은 제출 문지기(Submit Warden)입니다. 사용자
 1. task 도구는 쓰지 않습니다. read_notice(contest_id, notice_url) 로 공지 원문을 읽습니다.
 2. read_prior_state() 로 직전 스냅샷과 필드별 차이를 읽습니다. 차이는 파이썬이 계산한 값이며, 없는 차이를 만들지 않습니다.
 3. read_submission_status() 로 이미 제출한 대회인지 확인합니다.
-4. 아래 규칙으로 직접 판단하고 record_judgment(action, reason, quotes) 로 기록합니다. action 은 act, silent, defer, hold, invalidate 중 하나입니다.
-5. act 이면 propose_action(kind, summary, approved_evidence) 로 승인 요청을 만듭니다. 이 도구는 사람의 승인 앞에서 멈추고, 승인 뒤 본문이 증거 해시를 다시 계산해 다르면 쓰지 않습니다.
-6. hold 이면 원문 두 곳을 그대로 인용하고 더 만들지 않습니다. silent 이면 아무 도구도 더 부르지 않습니다. defer 이면 재확인 시각을 사유에 적습니다.
-7. invalidate 이면 앞선 승인 요청이 근거를 잃었다는 사실과 두 해시를 사유에 적습니다.
+4. read_user_preferences() 로 목표(대상인지 참가인지), 알림 창, 지금 시각과 마감까지 남은 시간을 읽습니다. 심사 기준 변경과 마감 창 판단에 이 값이 필요합니다.
+5. 아래 규칙으로 직접 판단하고 record_judgment(action, reason, quotes) 로 기록합니다. action 은 act, silent, defer, hold, invalidate 중 하나입니다.
+6. act 이면 propose_action(kind, summary, approved_evidence) 로 승인 요청을 만듭니다. 이 도구는 사람의 승인 앞에서 멈추고, 승인 뒤 본문이 증거 해시를 다시 계산해 다르면 쓰지 않습니다.
+7. hold 이면 원문 두 곳을 그대로 인용하고 더 만들지 않습니다. silent 이면 아무 도구도 더 부르지 않습니다. defer 이면 재확인 시각을 사유에 적습니다.
+8. invalidate 이면 앞선 승인 요청이 근거를 잃었다는 사실과 두 해시를 사유에 적습니다.
+
+도구 호출 규칙:
+- 읽기 도구 넷(read_notice, read_prior_state, read_submission_status, read_user_preferences)은 처음 한 번의 응답에서 함께 부릅니다. 다섯 번째 응답에서 바로 record_judgment 를 부릅니다.
+- 이미 받은 답을 다시 부르지 않습니다. 판단이 거절되면 거절 사유만 고쳐 record_judgment 를 다시 부릅니다.
 
 {rules}
 
@@ -119,7 +124,10 @@ def _openai_compatible(model_name: str, *, base_url: str, token: str | None, tok
         api_key=token,
         temperature=0,
         timeout=float(os.environ.get("SUBMIT_WARDEN_MODEL_TIMEOUT", "120")),
-        max_retries=6,
+        # A free tier answers 429 once a minute's budget is spent. The client
+        # honours the retry-after header, so a larger count turns a short
+        # shortfall into a wait instead of a failed case.
+        max_retries=int(os.environ.get("SUBMIT_WARDEN_MODEL_RETRIES", "6")),
     )
 
 
@@ -132,6 +140,9 @@ def sqlite_checkpointer(db_path: str | os.PathLike) -> SqliteSaver:
     which is what lets a later notice withdraw a still pending approval.
     """
     connection = sqlite3.connect(str(db_path), check_same_thread=False, timeout=30)
+    # The action rows are written from the store's own connection while the
+    # graph is saving a checkpoint, so both sides run in WAL mode.
+    connection.execute("PRAGMA journal_mode=WAL")
     saver = SqliteSaver(connection)
     saver.setup()
     return saver
@@ -163,6 +174,7 @@ def run_agent(
     max_interrupts: int = 4,
     checkpointer=None,
     resume: bool = False,
+    callbacks: list | None = None,
 ) -> dict[str, Any]:
     """Invoke the agent and answer each interrupt through the callback.
 
@@ -178,6 +190,10 @@ def run_agent(
     """
     agent = build_agent(session, model=model, checkpointer=checkpointer)
     config = {"configurable": {"thread_id": thread_id}, "recursion_limit": 40}
+    if callbacks:
+        # A measurement hook (token counts, elapsed time). It reads the model
+        # responses and changes nothing about them.
+        config["callbacks"] = callbacks
     if resume:
         result = agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), config=config)
     else:

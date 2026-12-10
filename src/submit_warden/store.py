@@ -65,7 +65,15 @@ class Store:
         # LangGraph runs a tool in a worker thread, so the connection is
         # opened for cross thread use. Calls stay serial: one tool at a time,
         # one commit per statement.
-        self.conn = sqlite3.connect(str(self.path), check_same_thread=False)
+        # The LangGraph checkpointer writes the same file from its own
+        # connection. A short busy timeout made a long model run fail with
+        # "database is locked" when both connections met; wait it out.
+        self.conn = sqlite3.connect(str(self.path), check_same_thread=False, timeout=30)
+        # WAL keeps a reader from blocking the writer. The checkpointer writes
+        # the same file from its own connection while a tool runs, which is
+        # exactly the pattern that used to raise "database is locked".
+        self.conn.execute("PRAGMA journal_mode=WAL")
+        self.conn.execute("PRAGMA busy_timeout=60000")
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(SCHEMA)
         columns = {row[1] for row in self.conn.execute("PRAGMA table_info(actions)").fetchall()}

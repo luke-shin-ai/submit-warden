@@ -1,4 +1,4 @@
-"""The [core] loop: three read tools, the judgement gate, the invalidation.
+"""The [core] loop: four read tools, the judgement gate, the invalidation.
 
 The point of these tests is the boundary, not the happy path. A model may say
 anything; what stops it is code:

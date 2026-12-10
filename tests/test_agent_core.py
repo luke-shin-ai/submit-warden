@@ -2,7 +2,7 @@
 
 The model here is not a language model: it returns the tool calls a model
 would return, in the order the system prompt asks for. What the test proves
-is that the rebuilt wiring runs: the three read tools are the only way to get
+is that the rebuilt wiring runs: the read tools are the only way to get
 facts, the judgement is recorded by the agent (not by a tool that decides for
 it), `propose_action` really interrupts for approval, the write happens after
 the approval, and the whole thread is kept in SQLite.
@@ -75,12 +75,13 @@ def test_the_prompt_no_longer_offers_a_tool_that_decides():
     assert "record_judgment" in SYSTEM_PROMPT
 
 
-def test_the_tool_list_is_three_reads_and_the_gated_writes():
+def test_the_tool_list_is_four_reads_and_the_gated_writes():
     from submit_warden.core import CoreSession as _Core
 
     session = _Core.open(None, "/tmp/unused.sqlite", "/tmp")
     names = [tool.name for tool in build_tools(session)]
-    assert names[:3] == ["read_notice", "read_prior_state", "read_submission_status"]
+    assert names[:4] == ["read_notice", "read_prior_state", "read_submission_status",
+                         "read_user_preferences"]
     assert "decide_state" not in names
     assert "propose_action" in names and "write_artifact" in names
 

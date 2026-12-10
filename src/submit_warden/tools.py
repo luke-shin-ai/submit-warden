@@ -1,14 +1,15 @@
 """Tools the Deep Agent may call in the rebuilt [core] loop.
 
-Three of them read. Nothing else decides.
+Four of them read. Nothing else decides.
 
     read_notice            the page: fields, text, hash, and the places that
                            read two ways inside the same notice
     read_prior_state       the previous snapshot and the field by field diff
     read_submission_status whether the contest was already submitted
+    read_user_preferences  the person this run judges for: goal, window, clock
 
 The judgement is not a tool any more. `decide_state` is gone: the model reads
-those three answers and records its own conclusion with `record_judgment`,
+those four answers and records its own conclusion with `record_judgment`,
 which a code gate may refuse but cannot overwrite. `propose_action` is the
 only step that reaches the user, it interrupts for approval, and the body
 recomputes the evidence hash before it writes.
@@ -65,6 +66,18 @@ def build_tools(session: CoreSession) -> list:
         upload replaces the earlier one and only the last submission counts.
         """
         return _json(session.read_submission_status(contest_id))
+
+    @tool
+    def read_user_preferences() -> str:
+        """Read the person this run judges for: goal, notification window, clock.
+
+        Returns whether the user chases the prize (`grand_prize`) or only wants
+        to take part (`participation`), how many hours before a deadline they
+        want to be told, the time this run reads the notice at, how many hours
+        are left to the deadline, and whether that is inside the window. Two
+        rules depend on these values, so read them before judging.
+        """
+        return _json(session.read_user_preferences())
 
     @tool
     def record_judgment(action: str, reason: str, quotes: str = "",
@@ -139,6 +152,7 @@ def build_tools(session: CoreSession) -> list:
         read_notice,
         read_prior_state,
         read_submission_status,
+        read_user_preferences,
         record_judgment,
         propose_action,
         withdraw_action,
