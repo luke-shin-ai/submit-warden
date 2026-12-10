@@ -121,7 +121,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
         print("langchain_openai  ", getattr(langchain_openai, "__version__", "installed"), "(nim: 무료 OpenAI 호환 엔드포인트에 쓸 때 필요)")
     except ImportError:
         print("langchain_openai  ", "없음 (nim: 을 쓰려면 pip install -e '.[live]')")
-    print("NIM_BASE_URL      ", "설정됨" if __import__("os").environ.get("NIM_BASE_URL") else "기본값 (Cloudflare 무료 프록시)")
+    print("NIM_BASE_URL      ", "설정됨" if __import__("os").environ.get("NIM_BASE_URL") else "기본값 (NVIDIA 공식 엔드포인트)")
     print("LANGSMITH_API_KEY  ", "설정됨" if __import__("os").environ.get("LANGSMITH_API_KEY") else "없음 (선택)")
     print("git         ", shutil.which("git") or "없음")
     print("\n비용: 위 도구는 모두 무료 오픈소스이고, 오프라인 재현은 API 키 없이 돌아갑니다.")

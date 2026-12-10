@@ -12,7 +12,7 @@ import re
 PHONE_RE = re.compile(r"\b0\d{1,2}[- ]?\d{3,4}[- ]?\d{4}\b")
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 
-DEFAULT_TERMS = ("work-corp", "Luke Shin", "Luke Shin")
+DEFAULT_TERMS = ("work-corp", "Luke Shin")
 
 
 def redact(text: str, extra_terms: list[str] | None = None) -> str:

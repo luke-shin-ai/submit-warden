@@ -66,9 +66,9 @@ ACTION_GROUP = {
 # Personal and account identifiers that must not appear in a public example set.
 MASK_PATTERNS = [
     ("email", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
-    ("name_ko", re.compile(r"Luke Shin|루크|요타맨")),
-    ("name_en", re.compile(r"\b(luke|luck|ilsoon)\b", re.IGNORECASE)),
-    ("handle", re.compile(r"luke-shin|luke-shin|luke-shin-ai", re.IGNORECASE)),
+    ("name_ko", re.compile(r"루크|요타맨")),
+    ("name_en", re.compile(r"\b(luke|luck)\b", re.IGNORECASE)),
+    ("handle", re.compile(r"luke-shin-ai", re.IGNORECASE)),
     ("phone_kr", re.compile(r"01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}")),
     ("message_id", re.compile(r"\b1a[0-9a-f]{14,}\b")),
     ("rfc822_id", re.compile(r"<[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+>")),

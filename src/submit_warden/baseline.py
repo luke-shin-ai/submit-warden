@@ -2,8 +2,8 @@
 
 `make eval` compares two ways of answering the same 30 notices:
 
-    baseline   what the repository did before the contest (`pre-contest`,
-               tag `3bc3432`): `state_machine.decide` decided the action from
+    baseline   what the repository did before the contest (`pre-contest`
+               tag): `state_machine.decide` decided the action from
                the diff, and no judging criterion existed anywhere. It is
                frozen here: this module must not learn anything new, or the
                comparison stops measuring the rebuild.

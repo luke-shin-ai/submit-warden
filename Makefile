@@ -14,7 +14,7 @@ export PYTHONPATH := src
 
 EVAL_DIR ?= eval/results
 
-.PHONY: all test eval eval-agent eval-llm eval-replay labels demo doctor clean
+.PHONY: all test eval eval-agent eval-llm eval-replay labels demo doctor privacy clean
 
 all: test eval
 
@@ -47,6 +47,10 @@ demo:
 
 doctor:
 	$(PY) -m submit_warden doctor
+
+privacy:
+	@# 저장소 옆 .private-terms.txt 의 문자열이 트리와 이력에 남았는지 검사한다.
+	$(PY) scripts/scan_private_terms.py --history
 
 clean:
 	rm -rf runs/eval .pytest_cache

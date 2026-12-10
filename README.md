@@ -26,7 +26,7 @@
 git clone https://github.com/luke-shin-ai/submit-warden.git
 cd submit-warden
 python3 -m pip install -e .
-python3 -m pytest                # 104 passed
+python3 -m pytest                # 112 passed
 python3 -m submit_warden demo    # 10 fixtures, 0 failed
 make eval                        # 라벨 30건, 기준선 24/30 대 신규 30/30
 git status --porcelain runs      # 출력 없음. 기록이 바이트까지 같다
@@ -170,7 +170,7 @@ fixtures/          10 시나리오 + 실제 페이지 발췌 2개
 eval/              labels.csv 30건, 사례 입력, 재생 캐시, 결과
 runs/              결정론 10건 기록 + 라이브 1건 + LLM 1건
 docs/              설계, 실행 기록, 라이브 실행, 데모 대본
-scripts/           픽스처 생성, 기록 문서 생성, 재현, 데모 러너
+scripts/           픽스처 생성, 기록 문서 생성, 재현, 데모 러너, 개인정보 검사
 ```
 
 ## 시나리오 10개
